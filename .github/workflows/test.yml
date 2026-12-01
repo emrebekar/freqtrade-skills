@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  IMAGE: freqtradeorg/freqtrade:2026.10
+  IMAGE: freqtradeorg/freqtrade:2026.11
 
 jobs:
   validate:

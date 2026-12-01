@@ -6,7 +6,7 @@ license: GPL-3.0
 
 # Freqtrade strategy migration (v2 to v3)
 
-Updates old strategies and configs to the interface of the pinned Freqtrade release (strategy interface version 3). Pinned Freqtrade release: 2026.10. Users trade real money: a wrong rename can silently change trading behavior, so migrate in small steps and prove the result with a before and after backtest. The example pair ([tests/fixtures/strategies/LegacyV2.py](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/fixtures/strategies/LegacyV2.py) old, [tests/strategies/MigratedV3.py](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/MigratedV3.py) migrated) was run on the repo's test data (BTC/USDT and ETH/USDT, 5m, 2026-08-01 to 2026-10-01). Both are teaching examples, not profitable strategies; never present their numbers as a result.
+Updates old strategies and configs to the interface of the pinned Freqtrade release (strategy interface version 3). Pinned Freqtrade release: 2026.11. Users trade real money: a wrong rename can silently change trading behavior, so migrate in small steps and prove the result with a before and after backtest. The example pair ([tests/fixtures/strategies/LegacyV2.py](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/fixtures/strategies/LegacyV2.py) old, [tests/strategies/MigratedV3.py](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/MigratedV3.py) migrated) was run on the repo's test data (BTC/USDT and ETH/USDT, 5m, 2026-08-01 to 2026-10-01). Both are teaching examples, not profitable strategies; never present their numbers as a result.
 
 Rules:
 - Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass. Exception: FreqAI columns set in `set_freqai_targets()` can be reported as look-ahead false positives. That is the only blanket exception: pairlist-dependent logic and limit orders with `custom_entry_price()`/`custom_exit_price()` can also give documented false positives; explain each, never silently ignore. A pass does not prove the strategy is clean (see freqtrade-validation).
@@ -122,4 +122,4 @@ Details of these commands: freqtrade-validation.
 
 freqtrade-strategy (current interface, signals, funding-rate candles, callbacks overview), freqtrade-callbacks (new callback signatures), freqtrade-config (config keys, pricing), freqtrade-backtesting (run and compare backtests), freqtrade-validation (lookahead and recursive gate), freqtrade-freqai (feature engineering split), freqtrade-hyperopt (parameter spaces).
 
-Built from Freqtrade docs 2026.10 (4cf0351e08d26e96a6429ef48103b726bb230cf8). Source: https://github.com/freqtrade/freqtrade/tree/2026.10/docs
+Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs

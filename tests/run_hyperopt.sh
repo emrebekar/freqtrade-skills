@@ -10,7 +10,7 @@ cd "$(dirname "$0")/.."
 [ $# -ge 1 ] || { echo "usage: $0 <Strategy> [--epochs N] [--spaces \"buy sell\"] [--loss NAME] [--timerange R]" >&2; exit 2; }
 STRATEGY="$1"; shift
 LOSSPATH=""; EPOCHS=5; SPACES="buy sell"; LOSS="SharpeHyperOptLossDaily"; CONFIG="tests/config.test.json"
-SPATH="tests/strategies"; IMAGE="freqtradeorg/freqtrade:2026.10"
+SPATH="tests/strategies"; IMAGE="freqtradeorg/freqtrade:2026.11"
 DATADIR="tests/data/okx"
 TIMERANGE="20260801-20260915" # in-sample part only; 20260915-20261001 stays unseen for validation
 while [ $# -gt 0 ]; do

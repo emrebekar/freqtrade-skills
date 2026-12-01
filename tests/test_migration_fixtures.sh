@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Checks the freqtrade-migration claims on 2026.10 (manual suite, not in run_all.sh):
+# Checks the freqtrade-migration claims on 2026.11 (manual suite, not in run_all.sh):
 #  1. LegacyV2 (old names) still loads and backtests; MigratedV3 gives identical trades.
 #  2. A legacy `buy_tag` column breaks the backtest (observed crash).
 #  3. strategy-updater converts LegacyV2 to a strategy that backtests identically, and
 #     leaves the documented gaps (forcesell/forcebuy/emergencysell keys, missing `side`).
 set -uo pipefail
 cd "$(dirname "$0")/.."
-IMAGE="freqtradeorg/freqtrade:2026.10"
+IMAGE="freqtradeorg/freqtrade:2026.11"
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) HOST="$(pwd -W)"; export MSYS_NO_PATHCONV=1 ;; *) HOST="$(pwd)" ;; esac
 UIDARGS=(); [ "$(uname -s)" = Linux ] && UIDARGS=(--user 0:0)
 run() { docker run --rm "${UIDARGS[@]}" -e COLUMNS=250 -e PYTHONUSERBASE=/home/ftuser/.local -v "$HOST:/repo" -w /repo "$@"; }

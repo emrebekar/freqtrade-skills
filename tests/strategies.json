@@ -1,14 +1,14 @@
 [
-  {"strategy": "SampleSmoke", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.10", "freqai": false},
-  {"strategy": "SetupTemplate", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.10", "freqai": false},
-  {"strategy": "IndicatorsExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.10", "freqai": false},
-  {"strategy": "InformativeExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.10", "freqai": false},
-  {"strategy": "InformativeMergeExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.10", "freqai": false},
-  {"strategy": "ShortExample", "config": "tests/config.futures.json", "image": "freqtradeorg/freqtrade:2026.10", "freqai": false},
-  {"strategy": "CallbacksExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.10", "freqai": false},
-  {"strategy": "PositionAdjustExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.10", "freqai": false},
-  {"strategy": "ValidationExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.10", "freqai": false},
-  {"strategy": "HyperoptExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.10", "freqai": false},
-  {"strategy": "MigratedV3", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.10", "freqai": false},
-  {"strategy": "FreqaiExample", "config": "tests/config.freqai.json", "image": "freqtradeorg/freqtrade:2026.10_freqai", "freqai": true, "freqaimodel": "LightGBMRegressor"}
+  {"strategy": "SampleSmoke", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false},
+  {"strategy": "SetupTemplate", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false},
+  {"strategy": "IndicatorsExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false},
+  {"strategy": "InformativeExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false},
+  {"strategy": "InformativeMergeExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false},
+  {"strategy": "ShortExample", "config": "tests/config.futures.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false},
+  {"strategy": "CallbacksExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false},
+  {"strategy": "PositionAdjustExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false},
+  {"strategy": "ValidationExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false},
+  {"strategy": "HyperoptExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false},
+  {"strategy": "MigratedV3", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false},
+  {"strategy": "FreqaiExample", "config": "tests/config.freqai.json", "image": "freqtradeorg/freqtrade:2026.11_freqai", "freqai": true, "freqaimodel": "LightGBMRegressor"}
 ]

@@ -6,7 +6,7 @@ license: GPL-3.0
 
 # Freqtrade backtesting
 
-Run a strategy over historical candles, read the result honestly, dig into which entries and exits made or lost money. Pinned Freqtrade release: 2026.10. Outputs shown below were produced by running the repo's teaching strategy `IndicatorsExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) on the repo's test data (BTC/USDT and ETH/USDT, 5m, 2026-08-01 to 2026-09-30). That strategy is not profitable in any meaningful sense; never present its numbers as a result.
+Run a strategy over historical candles, read the result honestly, dig into which entries and exits made or lost money. Pinned Freqtrade release: 2026.11. Outputs shown below were produced by running the repo's teaching strategy `IndicatorsExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) on the repo's test data (BTC/USDT and ETH/USDT, 5m, 2026-08-01 to 2026-09-30). That strategy is not profitable in any meaningful sense; never present its numbers as a result.
 Sample outputs and trade counts in this skill and its references were observed on Binance sample data (2026-07..10), before the repo test data moved to OKX; rerun the commands on your data, expect different numbers.
 
 Rules:
@@ -125,7 +125,7 @@ freqtrade backtesting-show --breakdown weekday
 
 ### Plotting
 
-`plot-dataframe` and `plot-profit` need Plotly, which the standard images do not contain. Verified on the pinned release: `freqtradeorg/freqtrade:2026.10` and `2026.10_freqai` fail with `ModuleNotFoundError: No module named 'plotly'`; `freqtradeorg/freqtrade:2026.10_plot` exists and generated both HTML plots into `<userdir>/plot/`. Native installs: `pip install -U -r requirements-plot.txt`. The docs mark both commands deprecated (maintenance mode) and recommend FreqUI. Details and `plot_config`: references/plotting.md.
+`plot-dataframe` and `plot-profit` need Plotly, which the standard images do not contain. Verified on the pinned release: `freqtradeorg/freqtrade:2026.11` and `2026.11_freqai` fail with `ModuleNotFoundError: No module named 'plotly'`; `freqtradeorg/freqtrade:2026.11_plot` exists and generated both HTML plots into `<userdir>/plot/`. Native installs: `pip install -U -r requirements-plot.txt`. The docs mark both commands deprecated (maintenance mode) and recommend FreqUI. Details and `plot_config`: references/plotting.md.
 
 ```bash
 freqtrade plot-dataframe --strategy IndicatorsExample -p BTC/USDT --timerange 20260801-20260805 --indicators1 ema_fast ema_slow --indicators2 rsi
@@ -155,4 +155,4 @@ Details and fixes: freqtrade-validation.
 
 freqtrade-setup (download data), freqtrade-config (fees, pairlists, protections), freqtrade-strategy (signals, ROI, stoploss), freqtrade-callbacks (callbacks and their backtest behavior), freqtrade-validation (lookahead, recursive, fix catalog, hyperopt gating).
 
-Built from Freqtrade docs 2026.10 (4cf0351e08d26e96a6429ef48103b726bb230cf8). Source: https://github.com/freqtrade/freqtrade/tree/2026.10/docs
+Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs
