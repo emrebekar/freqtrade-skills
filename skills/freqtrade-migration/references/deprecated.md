@@ -55,6 +55,10 @@ Strategy changes (docs):
 
 Merge example and details: freqtrade-strategy, references/informative-pairs.md (section "Funding rate and mark candles").
 
+## armhf (32bit Raspberry Pi) docker images
+
+Docs label (docs/deprecated.md, not run here): pre-built armhf (`linux/arm/v7`) docker images were deprecated with 2025.9 and are no longer built or published past the release before the pinned one. This only affects 32bit Raspberry Pi operating systems; those users must install natively (freqtrade-setup, references/install-native.md). The docs recommend a 64bit (arm64) OS, for which multi-arch docker images remain available.
+
 ## What still works in the pinned release (observed)
 
 Observed on the pinned image, spot mode ([tests/test_migration_fixtures.sh](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/test_migration_fixtures.sh)): the old method names `populate_buy_trend`, `populate_sell_trend`, `custom_sell`, `check_buy_timeout`, `check_sell_timeout`, the `sell_reason` argument of `confirm_trade_exit`, and the old `buy` / `sell` dataframe columns all still load and give the same trades as the migrated version (without a `buy_tag` column; see v2-to-v3.md). The old settings (`use_sell_signal`, `sell_profit_only`, `sell_profit_offset`, `ignore_roi_if_buy_signal`) and the old `order_types`, `order_time_in_force`, `unfilledtimeout` keys log `DEPRECATED` warnings. The docs say compatibility is kept "for now" and "we may drop support for the current interface sometime in the future" with an announced transition period.

@@ -13,9 +13,9 @@ Plotly is required (`requirements-plot.txt`, plotly pinned there). Test on the p
 
 | Image | Result |
 |-------|--------|
-| `freqtradeorg/freqtrade:2026.10` | `ERROR - Module plotly not found` / `ModuleNotFoundError: No module named 'plotly'` |
-| `freqtradeorg/freqtrade:2026.10_freqai` | `import plotly` fails the same way |
-| `freqtradeorg/freqtrade:2026.10_plot` | worked; wrote `freqtrade-plot-BTC_USDT-5m.html` and `freqtrade-profit-plot.html` to `<userdir>/plot/` |
+| `freqtradeorg/freqtrade:2026.11` | `ERROR - Module plotly not found` / `ModuleNotFoundError: No module named 'plotly'` |
+| `freqtradeorg/freqtrade:2026.11_freqai` | `import plotly` fails the same way |
+| `freqtradeorg/freqtrade:2026.11_plot` | worked; wrote `freqtrade-plot-BTC_USDT-5m.html` and `freqtrade-profit-plot.html` to `<userdir>/plot/` |
 
 Docs (docker quickstart): change the image to `*_plot` in `docker-compose.yml`; output goes to `user_data/plot` and opens in any browser. Native: `pip install -U -r requirements-plot.txt`.
 

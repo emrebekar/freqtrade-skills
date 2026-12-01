@@ -19,7 +19,7 @@ Source: docs/recursive-analysis.md
 freqtrade backtesting --strategy MyFreqaiStrategy --config config.json --freqaimodel LightGBMRegressor --timerange 20260801-20261001
 ```
 
-Tested in the freqtrade-skills repository (/tests) as `tests/run_checks.sh FreqaiExample --config tests/config.freqai.json --image freqtradeorg/freqtrade:2026.10_freqai --freqai --freqaimodel LightGBMRegressor`, which runs backtesting, lookahead-analysis and recursive-analysis with the image's FreqAI dependencies.
+Tested in the freqtrade-skills repository (/tests) as `tests/run_checks.sh FreqaiExample --config tests/config.freqai.json --image freqtradeorg/freqtrade:2026.11_freqai --freqai --freqaimodel LightGBMRegressor`, which runs backtesting, lookahead-analysis and recursive-analysis with the image's FreqAI dependencies.
 
 How it works (docs, observed values from that run):
 - For every backtest window FreqAI trains a model on the preceding `train_period_days`, predicts the next `backtest_period_days`, then slides the window forward and retrains. A 61-day `--timerange` with `backtest_period_days: 7` logged `Training 9 timeranges` and `1/9 trains`... `9/9 trains` (observed). The first window was `2026-07-17` to `2026-08-01`, before the backtest start.

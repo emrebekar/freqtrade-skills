@@ -61,7 +61,7 @@ Top `number_assets` pairs by `quoteVolume` (the only `sort_key`). In first posit
 
 - `PercentChangePairList`: `number_assets`, `min_value`, `max_value`, `sort_direction` (`asc`/`desc`), `refresh_period` (1800), `lookback_days` / `lookback_timeframe` / `lookback_period`. Ticker based by default; candle based with lookback settings.
 - `MarketCapPairList`: `number_assets`, `max_rank`, `refresh_period` (86400), `mode` (`whitelist`/`blacklist`), `categories` (CoinGecko category ids such as `layer-1`). Uses CoinGecko; duplicate symbols on CoinGecko can pick the wrong coin; each category costs an API call; `max_rank` above 250 risks rate limits.
-- `RemotePairList`: `pairlist_url` (URL or `file:///path`), `mode`, `processing_mode` (`filter`/`append`), `number_assets`, `refresh_period`, `keep_pairlist_on_failure` (true), `read_timeout` (60), `bearer_token`, `save_to_file`. The source returns `{"pairs": [...], "refresh_period": 1800}`.
+- `RemotePairList`: `pairlist_url` (URL or `file:///path`), `mode`, `processing_mode` (`filter`/`append`), `number_assets`, `refresh_period`, `keep_pairlist_on_failure` (true), `read_timeout` (60), `bearer_token`, `save_to_file`. Docs: local `pairlist_url` files and the `save_to_file` file must be located within the `user_data` directory; relative paths resolve from the current working directory. The source returns `{"pairs": [...], "refresh_period": 1800}`.
 - `ProducerPairList`: `number_assets`, `producer_name`; needs consumer mode.
 - `CrossMarketPairList`: `pairs_exist_on` is `both_markets` (default) or `current_market_only`.
 
