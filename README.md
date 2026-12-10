@@ -17,6 +17,19 @@ Agent Skills (the open `SKILL.md` format) that help an AI coding agent develop [
 | `freqtrade-migration` | move old (interface v2) strategies and configs to v3 |
 | `freqtrade-workflow` | run a whole flow in one go: new strategy, migrate, quick backtest or validate, with the gate built in |
 
+## Commands and agents (Claude Code)
+
+The `freqtrade-workflow` skill runs whole flows; in Claude Code these commands start them:
+
+| Command | What it does |
+|---------|--------------|
+| `/ft-new <idea>` | writes a strategy from your idea, downloads data, backtests, runs the validation gate (fixing its own code, at most 3 rounds), reports, then offers hyperopt |
+| `/ft-migrate <file>` | migrates a v2 strategy to v3, checks it makes the same trades, runs the gate, reports |
+| `/ft-backtest [strategy] [timerange]` | finds config, strategy, timeframe and data by itself (default: last 90 days of downloaded data), backtests, reports; numbers are labeled unvalidated until the gate passes in the same conversation |
+| `/ft-validate [strategy]` | runs `lookahead-analysis` and `recursive-analysis`, proposes fixes and applies them only after you confirm (keeping a `.bak` copy) |
+
+Two agents support them: `freqtrade-runner` runs long freqtrade commands and returns only the summary, so the conversation stays small; `strategy-reviewer` reads a strategy for lookahead patterns before the gate runs. No flow sets `dry_run: false` or starts a bot. In other agents, ask for the flow by name ("use freqtrade-workflow, backtest flow") and the skill does the same without the shortcuts.
+
 ## Install
 
 Every skill is a folder under `skills/`. Install the ten folders by one of the routes below.

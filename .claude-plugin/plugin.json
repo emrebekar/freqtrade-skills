@@ -1,6 +1,6 @@
 {
   "name": "freqtrade-skills",
-  "description": "Agent Skills for developing Freqtrade strategies: setup, config, strategy, callbacks, backtesting, validation, hyperopt, FreqAI, migration.",
+  "description": "Agent Skills for developing Freqtrade strategies: setup, config, strategy, callbacks, backtesting, validation, hyperopt, FreqAI, migration and one-command workflows, plus Claude Code commands (/ft-new, /ft-migrate, /ft-backtest, /ft-validate) and agents.",
   "version": "0.2.0",
   "author": { "name": "emrebekar" },
   "homepage": "https://github.com/emrebekar/freqtrade-skills",
