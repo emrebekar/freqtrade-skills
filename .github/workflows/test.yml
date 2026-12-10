@@ -26,6 +26,8 @@ jobs:
         run: scripts/dpy.sh scripts/validate_skills.py
       - name: check_cli
         run: scripts/dpy.sh scripts/check_cli.py
+      - name: check_cli agents
+        run: scripts/dpy.sh scripts/check_cli.py --root agents
       - name: validator self-tests
         run: bash tests/test_validate_skills.sh
       - name: bump_version self-tests
