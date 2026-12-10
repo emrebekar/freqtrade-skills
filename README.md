@@ -15,10 +15,11 @@ Agent Skills (the open `SKILL.md` format) that help an AI coding agent develop [
 | `freqtrade-hyperopt` | tune parameters, pick spaces and loss functions, avoid overfitting |
 | `freqtrade-freqai` | build FreqAI machine-learning strategies and avoid training leakage |
 | `freqtrade-migration` | move old (interface v2) strategies and configs to v3 |
+| `freqtrade-workflow` | run a whole flow in one go: new strategy, migrate, quick backtest or validate, with the gate built in |
 
 ## Install
 
-Every skill is a folder under `skills/`. Install the nine folders by one of the routes below.
+Every skill is a folder under `skills/`. Install the ten folders by one of the routes below.
 
 **Claude Code** (plugin marketplace):
 
