@@ -20,5 +20,13 @@ out=$($PY $V --root tests/fixtures/skills_good --agents tests/fixtures/skills_go
 out=$($PY $V --root tests/fixtures/skills_good --agents tests/fixtures/skills_good/AGENTS.md 2>&1); rc=$?
 [ "$rc" -eq 0 ] || { echo "FAIL good root: exit $rc"; echo "$out"; fail=1; }
 
+out=$($PY $V --root tests/fixtures/skills_good --agents tests/fixtures/skills_good/AGENTS.md --extras-root tests/fixtures/extras_bad 2>&1); rc=$?
+[ "$rc" -eq 1 ] || { echo "FAIL extras bad: exit $rc, want 1"; fail=1; }
+for pat in "commands/no-desc.md: description missing" "agents/wrong-name.md: name 'other' != file 'wrong-name'" "agents/pinned.md:[0-9]*: pinned version" "agents/pinned.md: image"; do
+  echo "$out" | grep -q "$pat" || { echo "FAIL extras bad: no '$pat' error"; fail=1; }
+done
+out=$($PY $V --root tests/fixtures/skills_good --agents tests/fixtures/skills_good/AGENTS.md --extras-root tests/fixtures/extras_good 2>&1); rc=$?
+[ "$rc" -eq 0 ] || { echo "FAIL extras good: exit $rc"; echo "$out"; fail=1; }
+
 [ "$fail" -eq 0 ] && echo "OK: validator self-test passed"
 exit $fail
