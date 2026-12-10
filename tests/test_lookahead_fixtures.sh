@@ -4,7 +4,7 @@
 # false negatives and must pass it (if that changes, update skills/freqtrade-validation).
 set -uo pipefail
 cd "$(dirname "$0")/.."
-IMAGE="freqtradeorg/freqtrade:2026.10"
+IMAGE="freqtradeorg/freqtrade:2026.11"
 case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) HOST="$(pwd -W)"; export MSYS_NO_PATHCONV=1 ;; *) HOST="$(pwd)" ;; esac
 UIDARGS=(); [ "$(uname -s)" = Linux ] && UIDARGS=(--user 0:0)
 run() { docker run --rm "${UIDARGS[@]}" -e COLUMNS=250 -e PYTHONUSERBASE=/home/ftuser/.local -v "$HOST:/repo" -w /repo "$@"; }

@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 
 [ $# -ge 1 ] || { echo "usage: $0 <Strategy> [--config FILE] [--strategy-path DIR] [--image IMG] [--freqai] [--freqaimodel NAME]" >&2; exit 2; }
 STRATEGY="$1"; shift
-MODEL=""; CONFIG="tests/config.test.json"; SPATH="tests/strategies"; IMAGE="freqtradeorg/freqtrade:2026.10"; FREQAI=""
+MODEL=""; CONFIG="tests/config.test.json"; SPATH="tests/strategies"; IMAGE="freqtradeorg/freqtrade:2026.11"; FREQAI=""
 # freqtrade ignores the config's "datadir" key, so pass it on the CLI.
 DATADIR="tests/data/okx"; TIMERANGE="20260801-20261001"
 while [ $# -gt 0 ]; do

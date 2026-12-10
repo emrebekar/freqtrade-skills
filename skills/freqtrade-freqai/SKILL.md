@@ -6,7 +6,7 @@ license: GPL-3.0
 
 # Freqtrade FreqAI
 
-FreqAI trains a model on your features to predict targets (labels) you define, retrains it on a sliding window, and hands the predictions back to the strategy as dataframe columns. Pinned Freqtrade release: 2026.10. Users trade real money and ML adds new ways to fool yourself: labels look into the future on purpose, a backtest hides retraining assumptions, and the usual look-ahead check cannot see most feature bugs. State plainly what a pass does not prove. The example `FreqaiExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) was run on the repo's test data; it is a teaching example, not a profitable strategy, never present its numbers as a result (it lost money in the test range).
+FreqAI trains a model on your features to predict targets (labels) you define, retrains it on a sliding window, and hands the predictions back to the strategy as dataframe columns. Pinned Freqtrade release: 2026.11. Users trade real money and ML adds new ways to fool yourself: labels look into the future on purpose, a backtest hides retraining assumptions, and the usual look-ahead check cannot see most feature bugs. State plainly what a pass does not prove. The example `FreqaiExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) was run on the repo's test data; it is a teaching example, not a profitable strategy, never present its numbers as a result (it lost money in the test range).
 Sample outputs and trade counts in this skill and its references were observed on Binance sample data (2026-07..10), before the repo test data moved to OKX; rerun the commands on your data, expect different numbers.
 
 Rules:
@@ -29,7 +29,7 @@ Rules:
 
 ## Setup
 
-FreqAI needs extra Python packages. Docker image tag with them (docs name the `:freqai` tag; `2026.10_freqai` was pulled and used in this repo's tests): `freqtradeorg/freqtrade:2026.10_freqai` (LightGBM, XGBoost, scikit-learn). For PyTorch use `freqtradeorg/freqtrade:2026.10_freqaitorch`, for reinforcement learning `freqtradeorg/freqtrade:2026.10_freqairl` (the docs name the floating `stable_freqaitorch`/`stable_freqairl` tags; pin the release form; neither was pulled or run here). Native install: answer yes to the FreqAI question in `setup.sh`, or `pip install -r requirements-freqai.txt`. In the `_freqai` image the PyTorch and RL models log "Could not import ... No module named 'torch'" (observed) and are absent from `list-freqaimodels`.
+FreqAI needs extra Python packages. Docker image tag with them (docs name the `:freqai` tag; `2026.11_freqai` was pulled and used in this repo's tests): `freqtradeorg/freqtrade:2026.11_freqai` (LightGBM, XGBoost, scikit-learn). For PyTorch use `freqtradeorg/freqtrade:2026.11_freqaitorch`, for reinforcement learning `freqtradeorg/freqtrade:2026.11_freqairl` (the docs name the floating `stable_freqaitorch`/`stable_freqairl` tags; pin the release form; neither was pulled or run here). Native install: answer yes to the FreqAI question in `setup.sh`, or `pip install -r requirements-freqai.txt`. In the `_freqai` image the PyTorch and RL models log "Could not import ... No module named 'torch'" (observed) and are absent from `list-freqaimodels`.
 
 ```bash
 freqtrade list-freqaimodels --one-column
@@ -101,7 +101,7 @@ Before reporting a FreqAI strategy as done, show the user:
 
 Only then suggest a dry run. Live trading is the user's separate, explicit decision.
 
-In the freqtrade-skills repository (/tests): `tests/run_checks.sh FreqaiExample --config tests/config.freqai.json --image freqtradeorg/freqtrade:2026.10_freqai --freqai --freqaimodel LightGBMRegressor` (about 3 minutes cold), [`tests/test_freqai_fixtures.sh`](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/test_freqai_fixtures.sh) for the false-negative and flagged fixtures.
+In the freqtrade-skills repository (/tests): `tests/run_checks.sh FreqaiExample --config tests/config.freqai.json --image freqtradeorg/freqtrade:2026.11_freqai --freqai --freqaimodel LightGBMRegressor` (about 3 minutes cold), [`tests/test_freqai_fixtures.sh`](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/test_freqai_fixtures.sh) for the false-negative and flagged fixtures.
 
 ## References
 
@@ -116,4 +116,4 @@ In the freqtrade-skills repository (/tests): `tests/run_checks.sh FreqaiExample 
 
 freqtrade-validation (the gate, lookahead and recursive checks), freqtrade-backtesting (read backtests), freqtrade-hyperopt (thresholds only), freqtrade-strategy (signals, ROI, stoploss), freqtrade-config (config keys, pairlists), freqtrade-setup (install, data download).
 
-Built from Freqtrade docs 2026.10 (4cf0351e08d26e96a6429ef48103b726bb230cf8). Source: https://github.com/freqtrade/freqtrade/tree/2026.10/docs
+Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs

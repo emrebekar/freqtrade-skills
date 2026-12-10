@@ -8,7 +8,7 @@ freqtrade backtesting \
   --strategy=X -c other.json \
   --timeframe 5m --cache "none --not-checked"
 docker compose run --rm freqtrade download-data --pairs BTC/USDT --timeframes 5m
-docker run --rm -v "$PWD/user_data:/freqtrade/user_data" freqtradeorg/freqtrade:2026.10 list-strategies --userdir user_data
+docker run --rm -v "$PWD/user_data:/freqtrade/user_data" freqtradeorg/freqtrade:2026.11 list-strategies --userdir user_data
 ```
 
 ```console

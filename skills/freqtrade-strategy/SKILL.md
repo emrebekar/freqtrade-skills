@@ -6,7 +6,7 @@ license: GPL-3.0
 
 # Freqtrade strategy development
 
-How to write a correct Freqtrade strategy. Pinned Freqtrade release: 2026.10. Strategy interface version 3. Every example class here was run through backtesting, `lookahead-analysis` and `recursive-analysis` on test data ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)). They are teaching examples, not profitable strategies; never present them as such.
+How to write a correct Freqtrade strategy. Pinned Freqtrade release: 2026.11. Strategy interface version 3. Every example class here was run through backtesting, `lookahead-analysis` and `recursive-analysis` on test data ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)). They are teaching examples, not profitable strategies; never present them as such.
 Sample outputs and trade counts in this skill and its references were observed on Binance sample data (2026-07..10), before the repo test data moved to OKX; rerun the commands on your data, expect different numbers.
 
 Rules:
@@ -119,4 +119,4 @@ Details of these commands and hyperopt: freqtrade-validation.
 
 freqtrade-setup (install, user directory, data download), freqtrade-config (config keys, pairlists, pricing), freqtrade-callbacks (custom_exit, custom_stoploss, position adjustment), freqtrade-backtesting, freqtrade-validation.
 
-Built from Freqtrade docs 2026.10 (4cf0351e08d26e96a6429ef48103b726bb230cf8). Source: https://github.com/freqtrade/freqtrade/tree/2026.10/docs
+Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs

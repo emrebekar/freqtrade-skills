@@ -49,7 +49,7 @@ The whole strategy is [tests/strategies/FreqaiExample.py](https://github.com/emr
         return dataframe
 
     def feature_engineering_standard(self, dataframe: DataFrame, metadata, **kwargs) -> DataFrame:
-        dataframe["%-day_of_week"] = (dataframe["date"].dt.dayofweek + 1) / 7
+        dataframe["%-day_of_week"] = (dataframe["date"].dt.day_of_week + 1) / 7
         dataframe["%-hour_of_day"] = (dataframe["date"].dt.hour + 1) / 25
         return dataframe
 ```
