@@ -14,12 +14,13 @@ Rules (every flow):
 - Fix the cause, never the check (freqtrade-validation): do not shorten the timerange, lower thresholds or remove signals to make the gate pass.
 - Ask once, never guess silently: when more than one config, strategy, exchange or user dir fits, list them and ask.
 - Report what happened, including failed steps and their decisive error line.
+- Leave the user's project as you found it apart from the files a flow is meant to change: redirect long command output to a temporary directory outside the project (for example `mktemp -d`) and delete it at the end.
 
 ## Shared steps
 
 **1. Environment.** Docker if the project has a `docker-compose.yml` using the freqtrade image, else native if `freqtrade` is on PATH (activate `.venv` first if present). In Docker every command below is prefixed `docker compose run --rm` (freqtrade-setup). User dir: `user_data/` unless the user names another. Neither found: stop and route to freqtrade-setup.
 
-**2. Config.** The `--config` the user gave, else `user_data/config.json`, else `config.json`. Several or none: ask. Read `exchange.name`, `trading_mode`, `stake_currency`, `pair_whitelist` (or the pairlist; a dynamic pairlist cannot be backtested as-is, see freqtrade-config) and `timeframe` if set.
+**2. Config.** The `--config` the user gave, else list every `config*.json` in the project root and in the user dir. Exactly one: use it. Several or none: ask. Pass this config and the user dir (`--config <file> --userdir <dir>`) to every freqtrade command in the flow; the examples below leave them out for brevity. Read `exchange.name`, `trading_mode`, `stake_currency`, `pair_whitelist` (or the pairlist; a dynamic pairlist cannot be backtested as-is, see freqtrade-config) and `timeframe` if set.
 
 **3. Strategy.** The name or file the user gave, else:
 
@@ -35,20 +36,20 @@ One strategy: use it. Several: ask. From the file read `timeframe`, `startup_can
 freqtrade list-data --userdir user_data --show-timerange
 ```
 
-Every pair needs the strategy timeframe, every informative timeframe and any `--timeframe-detail`, covering the timerange plus `startup_candle_count` candles before it. Download what is missing with `download-data` (freqtrade-setup), with `--trading-mode futures` for futures configs. No data at all: download first, then pick the timerange.
+Every pair needs the strategy timeframe, every informative timeframe and any `--timeframe-detail`, covering the timerange plus `startup_candle_count` candles before it. Download what is missing with `download-data` (freqtrade-setup), with `--trading-mode futures` for futures configs. No data at all: download the last 90 days plus the startup candles first (`--days`, freqtrade-setup; the default is only 30 days), then pick the timerange.
 
-**5. Timerange.** The one the user gave, else the last 90 days of the downloaded data (after the startup candles). Use the same timerange for every gate run and backtest in one flow, so their results compare.
+**5. Timerange.** The one the user gave, else the last 90 days of the downloaded data (after the startup candles). Use the same timerange for every gate run and backtest in one flow, so their results compare. If the gate has to widen it (step 6), the widened timerange becomes the flow's timerange and any backtest already reported is run again on it.
 
 **6. Gate.** Run both checks on the chosen timerange (commands and how to read them: freqtrade-validation):
 
 ```bash
 freqtrade lookahead-analysis --strategy MyStrategy --timerange 20260801-20261001
-freqtrade recursive-analysis --strategy MyStrategy --timerange 20260801-20261001
+freqtrade recursive-analysis --strategy MyStrategy --timerange 20260801-20261001 -p BTC/USDT
 ```
 
 "Too few trades" is no verdict: widen the timerange and re-run, never call it a pass. On a failure, take fixes from the freqtrade-validation fix catalog, entries first, then exits, then indicators, and re-run both checks after every change. At most 3 fix rounds; still failing after round 3, stop and report what is left with its evidence. Who edits:
 - Code this flow wrote (`new`): apply the fixes yourself.
-- The user's own code (`validate`, `migrate`): show each proposed fix with its evidence, apply it only after the user confirms, and copy the file to `<name>.py.bak` before the first edit.
+- The user's own code (`validate`, `migrate`): show each proposed fix with its evidence, apply it only after the user confirms, and copy the file to `<name>.py.bak` before the first edit, unless the flow already made that backup (`migrate` keeps its step-1 backup of the original and never overwrites it).
 
 **7. Gate state.** Kept in the conversation only; never write marker files into the user's project. The gate counts as passed for a later step when it passed in this conversation on the same strategy file and the file has not been edited since. Otherwise the gate status is `unvalidated`. A new session always starts `unvalidated`.
 
@@ -83,7 +84,7 @@ No trades: fix the conditions before the gate, which needs trades.
 ## Flow: migrate
 
 Input: a strategy file written for interface v2 or older.
-1. Shared steps 1-2. Copy the file to `<name>.py.bak`.
+1. Shared steps 1-2. Copy the file to `<name>.py.bak` and the config to `<config>.bak`. When migrating config keys, never print, move or rewrite `key`, `secret`, `password` or other secret values.
 2. Follow the freqtrade-migration workflow: baseline backtest of the original with `--export trades` on a fixed timerange (shared steps 4-5 first), optional `strategy-updater` pass, manual fixes for what it misses, config key migration.
 3. Backtest the migrated strategy on the same timerange and config and compare trades as freqtrade-migration says. Different trades: find the cause before going on.
 4. Gate (shared step 6, user confirms fixes).
