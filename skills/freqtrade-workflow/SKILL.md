@@ -1,12 +1,12 @@
 ---
 name: freqtrade-workflow
-description: Use when you want to run a whole Freqtrade flow in one go instead of step by step - new (idea to validated, backtested strategy), migrate (old v2 strategy to v3 with a same-trades check), backtest (quick backtest that finds config, strategy, timeframe and data by itself) or validate (lookahead and recursive gate with fix rounds). Covers environment, config, strategy and data detection, the validation gate with a fix-round limit, gate state, the end report, and delegation to the freqtrade-runner and strategy-reviewer agents where the harness has them.
+description: Use when you want to run a whole Freqtrade flow in one go instead of step by step - new (idea to validated, backtested strategy), migrate (old v2 strategy to v3 with a same-trades check), backtest (quick backtest that finds config, strategy, timeframe and data by itself), validate (lookahead and recursive gate with fix rounds) or robust (stress test: three windows, double fee, timeframe-detail, pair share, robust or fragile verdict). Covers environment, config, strategy and data detection, the validation gate with a fix-round limit, gate state, the end report, and delegation to the freqtrade-runner and strategy-reviewer agents where the harness has them.
 license: GPL-3.0
 ---
 
 # Freqtrade workflow (one-command flows)
 
-This skill chains the other freqtrade skills into four flows: `new`, `migrate`, `backtest`, `validate`. It holds the order of steps and the stop rules; the commands, options and fixes live in the skills it names. Pinned Freqtrade release: 2026.11.
+This skill chains the other freqtrade skills into five flows: `new`, `migrate`, `backtest`, `validate`, `robust`. It holds the order of steps and the stop rules; the commands, options and fixes live in the skills it names. Pinned Freqtrade release: 2026.11.
 
 Rules (every flow):
 - A flow ends at a report. Never set `dry_run: false`, never start `freqtrade trade`, never write API keys or secrets into any file. Live trading is the user's separate, explicit decision (freqtrade-config).
@@ -79,7 +79,7 @@ freqtrade backtesting --strategy MyStrategy --timerange 20260801-20261001 --expo
 No trades: fix the conditions before the gate, which needs trades.
 5. Gate (shared step 6, auto-fix, at most 3 rounds). If the code changed, backtest again.
 6. Report (shared step 8).
-7. Offer hyperopt, do not start it: it is slow and overfits easily. If the user agrees, follow freqtrade-hyperopt including its out-of-sample check, then re-run the gate on the final parameters.
+7. Offer the `robust` flow, then hyperopt; start neither without the user. Hyperopt is slow and overfits easily. If the user agrees, follow freqtrade-hyperopt including its out-of-sample check, then re-run the gate on the final parameters.
 
 ## Flow: migrate
 
@@ -103,6 +103,25 @@ Input: optional strategy.
 1. Shared steps 1-5.
 2. Gate (shared step 6, user confirms fixes).
 3. Report: gate status, the two result tables in short, fixes made and the `.bak` path if any, and the caveats.
+
+## Flow: robust
+
+Input: optional strategy. Checks whether a result survives small changes to the test; it does not tune anything.
+1. Shared steps 1-5. If the gate has not passed in this conversation (shared step 7), run it first (shared step 6, user confirms fixes); if the user declines, go on and label every number `unvalidated`.
+2. Normal run on the flow timerange with `--export trades`. Note its total profit, the per-pair totals and the fee line the log prints (`Using fee 0.1500% ...`).
+3. Windows: split the flow timerange into 3 consecutive equal parts and backtest each (`--timerange 20260801-20260821` and so on).
+4. Double fee: the normal run again with `--fee` set to twice the logged fee as a fraction (0.1500% logged: `--fee 0.003`).
+5. Detail: the normal run again with `--timeframe-detail` set to the next lower timeframe (1h: 5m; 15m or 5m: 1m), downloading it first if missing (shared step 4). A 1m strategy has no lower timeframe: mark this check `skipped`.
+6. Verdict. `robust` only when every check that ran passes; otherwise `fragile`, naming the failed checks:
+
+| Check | Pass when |
+|-------|-----------|
+| windows | total profit above 0 in at least 2 of the 3 windows (a window with no trades is not profitable) |
+| double fee | total profit still above 0 |
+| pair share | no pair holds more than 70% of the total profit; with fewer than 4 pairs the check is `n/a` |
+| detail | abs(detail profit - normal profit) is at most half of abs(normal profit) |
+
+7. Report: shared step 8 for the normal run, then the four checks with their numbers and pass, fail, `n/a` or `skipped`, the verdict, and the caveat that `robust` means the result held under these changes, not that it will hold live.
 
 ## Related skills
 

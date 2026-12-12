@@ -26,6 +26,7 @@ The `freqtrade-workflow` skill runs whole flows; in Claude Code these commands s
 | `/ft-new <idea>` | writes a strategy from your idea, downloads data, backtests, runs the validation gate (fixing its own code, at most 3 rounds), reports, then offers hyperopt |
 | `/ft-migrate <file>` | migrates a v2 strategy to v3, checks it makes the same trades, runs the gate, reports |
 | `/ft-backtest [strategy] [timerange]` | finds config, strategy, timeframe and data by itself (default: last 90 days of downloaded data), backtests, reports; numbers are labeled unvalidated until the gate passes in the same conversation |
+| `/ft-robust [strategy]` | stress-tests a strategy on three time windows, at double fee, with `--timeframe-detail` and by pair share, and gives a `robust` or `fragile` verdict |
 | `/ft-validate [strategy]` | runs `lookahead-analysis` and `recursive-analysis`, proposes fixes and applies them only after you confirm (keeping a `.bak` copy) |
 
 Two agents support them: `freqtrade-runner` runs long freqtrade commands and returns only the summary, so the conversation stays small; `strategy-reviewer` reads a strategy for lookahead patterns before the gate runs. No flow sets `dry_run: false` or starts a bot. In other agents, ask for the flow by name ("use freqtrade-workflow, backtest flow") and the skill does the same without the shortcuts.
