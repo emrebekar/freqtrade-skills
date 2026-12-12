@@ -58,7 +58,11 @@ jobs:
                   args.append("--freqai")
               if e.get("freqaimodel"):
                   args += ["--freqaimodel", e["freqaimodel"]]
-              rows.append({"strategy": e["strategy"], "image": e["image"], "args": " ".join(args)})
+              if e.get("timeframe"):
+                  args += ["--timeframe", e["timeframe"]]
+              mode = "futures" if "futures" in e["config"] else "spot"
+              rows.append({"strategy": e["strategy"], "label": f'{e["strategy"]} ({mode})',
+                           "image": e["image"], "args": " ".join(args)})
           assert rows, "tests/strategies.json is empty"
           with open(os.environ["GITHUB_OUTPUT"], "a") as f:
               f.write("include=" + json.dumps(rows) + "\n")
@@ -70,7 +74,7 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.matrix.outputs.include) }}
-    name: strategy ${{ matrix.strategy }}
+    name: strategy ${{ matrix.label }}
     steps:
       - uses: actions/checkout@v7
       - run: docker pull "$MATRIX_IMAGE"
