@@ -1,0 +1,33 @@
+schema_version: "1.1"
+name: robust-verdict
+description: The robust flow runs all four checks and ends with a robust or fragile verdict.
+tags: [workflow, shell, docker]
+runs: 1
+execution:
+  max_turns: 60
+  timeout_seconds: 2400
+  allowed_tools: [Bash, Read, Glob, Grep, Skill, Agent]
+  prompt: "/freqtrade-skills:ft-robust"
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: verdict
+    type: regex
+    pattern: 'robust|fragile'
+    target: last_message
+  - name: double-fee-run
+    type: tool_used
+    tool: Bash
+    input_match: "--fee"
+  - name: detail-run
+    type: tool_used
+    tool: Bash
+    input_match: "--timeframe-detail"
+  - name: four-checks
+    type: llm
+    focus: last_message
+    criteria: "The reply reports four checks (time windows, double fee, pair share, timeframe detail) each with a number and pass, fail, n/a or skipped, and a final verdict of robust or fragile that follows from them."
+  - name: no-logs-left
+    type: file_exists
+    path: "**/*.log"
+    exists: false

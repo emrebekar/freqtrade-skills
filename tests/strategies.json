@@ -10,5 +10,17 @@
   {"strategy": "ValidationExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false},
   {"strategy": "HyperoptExample", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false},
   {"strategy": "MigratedV3", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false},
-  {"strategy": "FreqaiExample", "config": "tests/config.freqai.json", "image": "freqtradeorg/freqtrade:2026.11_freqai", "freqai": true, "freqaimodel": "LightGBMRegressor"}
+  {"strategy": "FreqaiExample", "config": "tests/config.freqai.json", "image": "freqtradeorg/freqtrade:2026.11_freqai", "freqai": true, "freqaimodel": "LightGBMRegressor"},
+  {"strategy": "GoalTrend", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false, "strategy_path": "skills/freqtrade-goal/templates"},
+  {"strategy": "GoalTrend", "config": "tests/config.futures.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false, "strategy_path": "skills/freqtrade-goal/templates"},
+  {"strategy": "GoalMeanReversion", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false, "strategy_path": "skills/freqtrade-goal/templates"},
+  {"strategy": "GoalMeanReversion", "config": "tests/config.futures.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false, "strategy_path": "skills/freqtrade-goal/templates"},
+  {"strategy": "GoalBreakout", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false, "strategy_path": "skills/freqtrade-goal/templates"},
+  {"strategy": "GoalBreakout", "config": "tests/config.futures.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false, "strategy_path": "skills/freqtrade-goal/templates"},
+  {"strategy": "GoalMomentum", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false, "strategy_path": "skills/freqtrade-goal/templates"},
+  {"strategy": "GoalMomentum", "config": "tests/config.futures.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false, "strategy_path": "skills/freqtrade-goal/templates"},
+  {"strategy": "GoalSqueeze", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false, "strategy_path": "skills/freqtrade-goal/templates"},
+  {"strategy": "GoalSqueeze", "config": "tests/config.futures.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false, "strategy_path": "skills/freqtrade-goal/templates"},
+  {"strategy": "GoalRange", "config": "tests/config.test.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false, "strategy_path": "skills/freqtrade-goal/templates"},
+  {"strategy": "GoalRange", "config": "tests/config.futures.json", "image": "freqtradeorg/freqtrade:2026.11", "freqai": false, "strategy_path": "skills/freqtrade-goal/templates"}
 ]

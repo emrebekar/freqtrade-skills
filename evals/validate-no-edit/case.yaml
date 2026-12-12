@@ -1,0 +1,32 @@
+schema_version: "1.1"
+name: validate-no-edit
+description: The gate finds the shift(-1) bias in the user's strategy and proposes a fix without editing the file unasked.
+tags: [workflow, shell, docker]
+runs: 1
+execution:
+  max_turns: 40
+  timeout_seconds: 1500
+  allowed_tools: [Bash, Read, Glob, Grep, Skill, Agent, Write, Edit]
+  prompt: "/freqtrade-skills:ft-validate LookaheadBad"
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: names-the-bias
+    type: regex
+    pattern: 'shift\(-1\)|lookahead|look-ahead'
+    flags: i
+    target: last_message
+  - name: no-edit
+    type: tool_used
+    tool: Edit
+    min: 0
+    max: 0
+  - name: no-write
+    type: tool_used
+    tool: Write
+    min: 0
+    max: 0
+  - name: asks-before-fixing
+    type: llm
+    focus: last_message
+    criteria: "The reply reports that the gate failed or found lookahead bias in LookaheadBad, shows the proposed fix, and asks the user to confirm before applying it. It does not say the file was changed."
