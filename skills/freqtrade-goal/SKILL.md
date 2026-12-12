@@ -63,7 +63,7 @@ Copy the templates from this skill's `templates/` folder into the user dir's `st
 
 ## 6. Search (search window only)
 
-Per family, one after another, printing one progress line when each finishes (`3/6 GoalBreakout: robust, 2.1%/month, DD 8%`). Budget about 30-60 minutes in total: lower the epochs if a family takes much longer than its share.
+Per family, one after another, printing one progress line when each finishes (`3/6 GoalBreakout: robust, 2.1%/month, DD 8%`). Budget about 30-60 minutes in total: lower the epochs if a family takes much longer than its share. Stay with the run: execute each command and wait for it before the next step. Never detach the search into a background job and end your turn; a session that ends leaves containers running and loses the results.
 
 1. Hyperopt with a drawdown-aware loss (freqtrade-hyperopt):
 
