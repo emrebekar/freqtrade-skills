@@ -17,7 +17,7 @@ Return exactly this, nothing else:
 status: ok | failed (exit <code>) | failed (errors in output)
 command: <the command you ran>
 result:
-<the summary table: for backtesting the SUMMARY METRICS block and the per-pair totals row; for lookahead-analysis the result table; for recursive-analysis the variance table; for hyperopt the best epoch line and its parameters; for download-data the pairs and timeframes downloaded>
+<the summary table: for backtesting the SUMMARY METRICS block, the per-pair table and the `Using fee` log line; for lookahead-analysis the result table; for recursive-analysis the variance table; for hyperopt the best epoch line and its parameters; for download-data the pairs and timeframes downloaded>
 errors:
 <the shortest decisive error or warning lines, verbatim, or "none">
 ```
