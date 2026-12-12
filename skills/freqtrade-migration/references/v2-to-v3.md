@@ -60,7 +60,7 @@ Exit columns, tested (the old form was `["sell", "exit_tag"]`; the docs example 
         return dataframe
 ```
 
-Observed (pinned image, spot, `buy_tag` NOT used): a strategy with `populate_buy_trend` / `populate_sell_trend` and `buy` / `sell` columns still loads and backtests; Freqtrade renames `buy` to `enter_long` and `sell` to `exit_long` after the call. Observed crash: if the old `populate_buy_trend` writes a `buy_tag` column, the backtest dies with `ValueError: cannot reindex on an axis with duplicate labels`, because Freqtrade pre-creates `enter_tag` and then renames `buy_tag` to a second `enter_tag`. Rename `buy_tag` to `enter_tag` in the strategy yourself.
+Observed (pinned image, spot, `buy_tag` NOT used): a strategy with `populate_buy_trend` / `populate_sell_trend` and `buy` / `sell` columns still loads and backtests; Freqtrade renames `buy` to `enter_long` and `sell` to `exit_long` after the call. Observed crash: if the old `populate_buy_trend` writes a `buy_tag` column, the backtest dies with `pandas.errors.InvalidIndexError: Reindexing only valid with uniquely valued Index objects`, because Freqtrade pre-creates `enter_tag` and then renames `buy_tag` to a second `enter_tag`. Rename `buy_tag` to `enter_tag` in the strategy yourself.
 
 ## Strategy-level settings (docs)
 
