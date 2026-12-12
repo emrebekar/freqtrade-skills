@@ -106,7 +106,7 @@ Slow manual suites (also available as the `slow` job via `workflow_dispatch` in 
 
 ```bash
 claude plugin eval . --tag cheap --allow-tools Write Skill Read Glob Grep            # no shell, runs anywhere
-claude plugin eval . --tag docker --scaffold --allow-tools Bash Write Edit Skill Read Glob Grep Agent   # Linux/macOS with the sandbox, Docker and the pinned image pulled
+claude plugin eval . --tag shell --scaffold --allow-tools Bash Write Edit Skill Read Glob Grep Agent    # Linux/macOS with the sandbox, Docker and the pinned image pulled
 ```
 
 Cases tagged `shell` or `docker` need Bash, which `claude plugin eval` only grants inside its sandbox (Linux or macOS); on Windows run them from WSL or a Linux machine.

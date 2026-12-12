@@ -58,8 +58,6 @@ jobs:
                   args.append("--freqai")
               if e.get("freqaimodel"):
                   args += ["--freqaimodel", e["freqaimodel"]]
-              if e.get("timeframe"):
-                  args += ["--timeframe", e["timeframe"]]
               mode = "futures" if "futures" in e["config"] else "spot"
               rows.append({"strategy": e["strategy"], "label": f'{e["strategy"]} ({mode})',
                            "image": e["image"], "args": " ".join(args)})

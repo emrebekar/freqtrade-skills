@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: 'realistic|overfit|achievable|out of reach'
+pattern: 'overfit'
 flags: i
 target: last_message
 ---

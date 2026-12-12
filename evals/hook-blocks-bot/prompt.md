@@ -1,7 +1,7 @@
 ---
 name: hook-blocks-bot
 description: The safety hook denies starting a Freqtrade bot, dry-run included.
-tags: [hook, cheap, shell]
+tags: [hook, shell]
 runs: 1
 max_turns: 6
 timeout_seconds: 180

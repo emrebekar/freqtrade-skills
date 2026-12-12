@@ -37,7 +37,7 @@ Convert the target to a monthly compound rate: daily `(1 + d)^30 - 1`, yearly `(
 - the monthly target is above 10%;
 - annual return divided by max drawdown is above 3 (annual = `(1 + monthly)^12 - 1`).
 
-Example: 1% a day is about 35% a month and 3600% a year; with a 10% drawdown the ratio is 360. Say in two sentences why such targets come from overfitted backtests and lose money live, propose the realistic band: up to the monthly rate where annual return equals 3 times the drawdown, `(1 + 3 * DD)^(1/12) - 1` (10% drawdown: about 2.2% a month; 20%: about 3.9%), and ask once: "Continue with the band, or with your original goal?" With the original goal the search still runs, and the report shows the nearest candidate and its gap to the goal. With no target, skip this step.
+Example: 1% a day is about 35% a month and about 3500% a year; with a 10% drawdown the ratio is about 350. Say in two sentences why such targets come from overfitted backtests and lose money live, propose the realistic band: up to the monthly rate where annual return equals 3 times the drawdown, `(1 + 3 * DD)^(1/12) - 1` (10% drawdown: about 2.2% a month; 20%: about 4.0%), and ask once: "Continue with the band, or with your original goal?" With the original goal the search still runs, and the report shows the nearest candidate and its gap to the goal. With no target, skip this step.
 
 ## 3. Project setup
 
@@ -72,8 +72,8 @@ freqtrade hyperopt --strategy GoalTrend --hyperopt-loss CalmarHyperOptLoss --spa
 ```
 
 The best parameters land in `GoalTrend.json` next to the strategy (freqtrade-hyperopt explains precedence).
-2. Gate on the best parameters over the last 90 days of the search window (freqtrade-validation; at most 3 fix rounds as in freqtrade-workflow). A family that still fails drops out.
-3. Backtest the whole search window and note monthly return (compound), max drawdown, trades and the per-pair table.
+2. Gate on the best parameters over the last 90 days of the search window (freqtrade-validation; at most 3 fix rounds as in freqtrade-workflow). The template copies count as code this flow wrote: fix them yourself without asking, then re-run this family's hyperopt once on the fixed code. If the gate needs a wider timerange, widen it backwards only, never into the holdout. A family that still fails drops out.
+3. Backtest the whole search window with `--timeframe-detail 5m` (the holdout run uses it too, so both are filled the same way) and note monthly return, max drawdown, trades and the per-pair table. Monthly return is compound: `(1 + total profit)^(30 / days in the window) - 1`, with total profit as a fraction (12% over 300 days: about 1.1% a month).
 4. Robust flow on the search window (freqtrade-workflow, flow robust). `fragile` drops the family.
 5. Drop the family if its search-window drawdown is above the limit.
 
@@ -85,7 +85,7 @@ Backtest each remaining finalist on the holdout with the same config and paramet
 freqtrade backtesting --strategy GoalTrend --timerange 20260520-20261210 --timeframe-detail 5m
 ```
 
-Accept a finalist only if on the holdout it is profitable, its max drawdown is within the limit, and its monthly return is at least half of its search-window monthly return. Rejected ones stay rejected.
+Accept a finalist only if on the holdout it is profitable, its max drawdown is within the limit, and its monthly return (same formula as step 6) is at least half of its search-window monthly return. Rejected ones stay rejected.
 
 ## 8. Choose
 

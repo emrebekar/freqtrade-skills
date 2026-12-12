@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# usage: tests/run_checks.sh <Strategy> [--config FILE] [--strategy-path DIR] [--image IMG] [--freqai] [--timeframe TF]
+# usage: tests/run_checks.sh <Strategy> [--config FILE] [--strategy-path DIR] [--image IMG] [--freqai]
 # Runs backtesting, lookahead-analysis and recursive-analysis in the freqtrade image.
 # All outputs go to tests/out/<Strategy>/ (gitignored). Exit 1 if any check fails.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 
-[ $# -ge 1 ] || { echo "usage: $0 <Strategy> [--config FILE] [--strategy-path DIR] [--image IMG] [--freqai] [--freqaimodel NAME] [--timeframe TF]" >&2; exit 2; }
+[ $# -ge 1 ] || { echo "usage: $0 <Strategy> [--config FILE] [--strategy-path DIR] [--image IMG] [--freqai] [--freqaimodel NAME]" >&2; exit 2; }
 STRATEGY="$1"; shift
-TF=""; MODEL=""; CONFIG="tests/config.test.json"; SPATH="tests/strategies"; IMAGE="freqtradeorg/freqtrade:2026.11"; FREQAI=""
+MODEL=""; CONFIG="tests/config.test.json"; SPATH="tests/strategies"; IMAGE="freqtradeorg/freqtrade:2026.11"; FREQAI=""
 # freqtrade ignores the config's "datadir" key, so pass it on the CLI.
 DATADIR="tests/data/okx"; TIMERANGE="20260801-20261001"
 while [ $# -gt 0 ]; do
@@ -17,7 +17,6 @@ while [ $# -gt 0 ]; do
     --image) IMAGE="$2"; shift 2 ;;
     --freqai) FREQAI="--freqai"; shift ;;
     --freqaimodel) MODEL="$2"; shift 2 ;;
-    --timeframe) TF="$2"; shift 2 ;;
     *) echo "unknown arg: $1" >&2; exit 2 ;;
   esac
 done
@@ -35,8 +34,6 @@ run() { docker run --rm "${UIDARGS[@]}" -e COLUMNS=250 -e PYTHONUSERBASE=/home/f
 ft() { run "$IMAGE" "$@"; }
 COMMON=(-c "$CONFIG" --userdir "$USERDIR" -d "$DATADIR" --timerange "$TIMERANGE" --strategy-path "$SPATH" -s "$STRATEGY" --no-color)
 [ -n "$MODEL" ] && COMMON+=(--freqaimodel "$MODEL")
-# --timeframe: gate a strategy on a lower timeframe than its own when the test data is too short for it.
-[ -n "$TF" ] && COMMON+=(-i "$TF")
 fail=0
 
 ft create-userdir --userdir "$USERDIR" >"$OUT/create-userdir.log" 2>&1 || { echo "setup: FAIL (create-userdir; see $OUT/create-userdir.log)"; exit 1; }
