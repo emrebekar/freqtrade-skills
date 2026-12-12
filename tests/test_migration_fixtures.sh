@@ -42,7 +42,7 @@ grep -q "is_short" "$OUT/updated/LegacyV2.py" && { echo "updater gap: FAIL (is_s
 # 2. buy_tag crash
 sed 's/"buy",$/["buy", "buy_tag"],/; s/\] = 1$/] = (1, "t")/' tests/fixtures/strategies/LegacyV2.py > "$OUT/buytag/LegacyV2.py"
 bt LegacyV2 "$OUT/buytag" "$OUT/buytag_res" "$OUT/buytag.log"
-grep -q "cannot reindex on an axis with duplicate labels" "$OUT/buytag.log" && echo "buy_tag crash confirmed" || { echo "buy_tag crash: FAIL (not reproduced; update the skill)"; fail=1; }
+grep -q "Reindexing only valid with uniquely valued Index objects" "$OUT/buytag.log" && echo "buy_tag crash confirmed" || { echo "buy_tag crash: FAIL (not reproduced; update the skill)"; fail=1; }
 
 # compare trades
 run -i --entrypoint python "$IMAGE" -I - "$OUT" <<'PY' || fail=1

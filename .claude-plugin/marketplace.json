@@ -6,7 +6,7 @@
     {
       "name": "freqtrade-skills",
       "source": "./",
-      "description": "Nine skills covering Freqtrade setup, config, strategies, callbacks, backtesting, lookahead/recursive validation, hyperopt, FreqAI and v2-to-v3 migration."
+      "description": "Ten skills covering Freqtrade setup, config, strategies, callbacks, backtesting, lookahead/recursive validation, hyperopt, FreqAI, v2-to-v3 migration and one-command workflows, plus Claude Code commands, agents and a safety hook."
     }
   ]
 }

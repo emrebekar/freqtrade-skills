@@ -20,7 +20,7 @@ Rules:
 
 On the pinned image, in spot mode, the legacy fixture (`populate_buy_trend`, `populate_sell_trend`, `buy`/`sell` columns, `custom_sell`, `check_buy_timeout`, `sell_reason`, `use_sell_signal` and the other old settings, old `order_types` keys) still loads and backtests, with `DEPRECATED` warnings for the old settings and keys. The migrated version gave identical trades (200 trades, same pairs, dates, rates, profits, exit reasons). Exceptions found:
 
-- A legacy `buy_tag` column crashes the backtest: `ValueError: cannot reindex on an axis with duplicate labels`. Rename it to `enter_tag`.
+- A legacy `buy_tag` column crashes the backtest: `pandas.errors.InvalidIndexError: Reindexing only valid with uniquely valued Index objects`. Rename it to `enter_tag`.
 - In non-spot trading modes the old setting names are errors, and per the shipped resolver source the old method names (`populate_buy_trend` without `populate_entry_trend`, `custom_sell`, `check_buy_timeout`, `check_sell_timeout`) raise `OperationalException`.
 
 "Still runs" is not "migrated": the docs say the compatibility layer may be dropped later and that old `order_types` keys "will be removed in the next versions". Details: references/deprecated.md.

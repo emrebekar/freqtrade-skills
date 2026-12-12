@@ -135,11 +135,37 @@ def check_skill(d, agents_text, pinned=None):
     return errs
 
 
+def check_extras(base, pinned=None):
+    """Claude Code commands/*.md and agents/*.md: frontmatter, and no pinned version (bump_version only rewrites skills/)."""
+    errs = []
+    for kind in ("commands", "agents"):
+        for md in sorted((base / kind).glob("*.md")):
+            text, rerr = read(md)
+            if rerr:
+                errs.append(rerr)
+                continue
+            fm, err = parse_frontmatter(text.splitlines())
+            if err:
+                errs.append(f"{md}: {err}")
+                fm = {}
+            if not fm.get("description"):
+                errs.append(f"{md}: description missing")
+            if kind == "agents" and fm.get("name") != md.stem:
+                errs.append(f"{md}: name '{fm.get('name', '')}' != file '{md.stem}'")
+            for m in mention_re(pinned).finditer(text) if pinned else []:
+                n = text.count("\n", 0, m.start()) + 1
+                errs.append(f"{md}:{n}: pinned version '{pinned}' not allowed here, write 'the pinned release'")
+            for tag in IMAGE_RE.findall(text):
+                errs.append(f"{md}: image 'freqtradeorg/freqtrade:{tag or '(no tag)'}' not allowed here, point to a skill")
+    return errs
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default="skills")
     ap.add_argument("--agents", default="AGENTS.md")
     ap.add_argument("--version-file", default="freqtrade-version.json")
+    ap.add_argument("--extras-root", default=".")
     a = ap.parse_args()
     root, agents = Path(a.root), Path(a.agents)
     if not root.is_dir():
@@ -162,6 +188,7 @@ def main():
         print(f"{a.version_file}: no 'tag' ({e})")
         return 1
     errs = [e for d in sorted(p for p in root.iterdir() if p.is_dir()) for e in check_skill(d, agents_text, pinned)]
+    errs += check_extras(Path(a.extras_root), pinned)
     if errs:
         print("\n".join(errs))
     return 1 if errs else 0
