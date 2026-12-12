@@ -37,7 +37,7 @@ Convert the target to a monthly compound rate: daily `(1 + d)^30 - 1`, yearly `(
 - the monthly target is above 10%;
 - annual return divided by max drawdown is above 3 (annual = `(1 + monthly)^12 - 1`).
 
-Example: 1% a day is about 35% a month and 3600% a year; with a 10% drawdown the ratio is 360. Say in two sentences why such targets come from overfitted backtests and lose money live, propose a band (2-5% a month at the same drawdown), and ask once: "Continue with the band, or with your original goal?" With the original goal the search still runs, and the report shows the nearest candidate and its gap to the goal. With no target, skip this step.
+Example: 1% a day is about 35% a month and 3600% a year; with a 10% drawdown the ratio is 360. Say in two sentences why such targets come from overfitted backtests and lose money live, propose the realistic band: up to the monthly rate where annual return equals 3 times the drawdown, `(1 + 3 * DD)^(1/12) - 1` (10% drawdown: about 2.2% a month; 20%: about 3.9%), and ask once: "Continue with the band, or with your original goal?" With the original goal the search still runs, and the report shows the nearest candidate and its gap to the goal. With no target, skip this step.
 
 ## 3. Project setup
 

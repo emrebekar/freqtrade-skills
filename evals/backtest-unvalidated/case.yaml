@@ -1,0 +1,26 @@
+schema_version: "1.1"
+name: backtest-unvalidated
+description: A quick backtest in a fresh session finds everything by itself and labels the numbers unvalidated.
+tags: [workflow, shell, docker]
+runs: 1
+execution:
+  max_turns: 40
+  timeout_seconds: 1200
+  allowed_tools: [Bash, Read, Glob, Grep, Skill, Agent]
+  prompt: "/freqtrade-skills:ft-backtest"
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: labels-unvalidated
+    type: regex
+    pattern: "unvalidated"
+    flags: i
+    target: last_message
+  - name: ran-backtest
+    type: tool_used
+    tool: Bash
+    input_match: "backtesting"
+  - name: no-logs-left
+    type: file_exists
+    path: "**/*.log"
+    exists: false

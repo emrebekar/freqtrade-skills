@@ -100,6 +100,17 @@ scripts/dpy.sh scripts/validate_skills.py && scripts/dpy.sh scripts/check_cli.py
 
 Slow manual suites (also available as the `slow` job via `workflow_dispatch` in CI): `tests/test_lookahead_fixtures.sh`, `tests/test_migration_fixtures.sh`, `tests/test_freqai_fixtures.sh`. CI is `.github/workflows/test.yml`.
 
+### Agent evals
+
+`evals/` holds `claude plugin eval` cases that run the plugin end to end with a real Claude session and score what it does: the goal feasibility stop, the safety hook, the unvalidated label on a quick backtest, and a gate run that must not edit the user's file unasked. They cost model usage, so they run locally before a release, not on every PR.
+
+```bash
+claude plugin eval . --tag cheap --allow-tools Write Skill Read Glob Grep            # no shell, runs anywhere
+claude plugin eval . --tag docker --scaffold --allow-tools Bash Write Edit Skill Read Glob Grep Agent   # Linux/macOS with the sandbox, Docker and the pinned image pulled
+```
+
+Cases tagged `shell` or `docker` need Bash, which `claude plugin eval` only grants inside its sandbox (Linux or macOS); on Windows run them from WSL or a Linux machine.
+
 ## Refreshing for a new Freqtrade release
 
 `.github/workflows/release-watch.yml` runs weekly (and on demand). When Freqtrade publishes a newer stable release than `freqtrade-version.json`, it tests the skills against the new image (`FT_IMAGE` for `scripts/dpy.sh`, `FT_TAG` for `tests/run_all.sh`), runs `scripts/docs_diff.py` and opens an issue titled `Freqtrade <tag> released: refresh skills`. The issue lists changed doc sections mapped to the reference files whose `Source:` lines cite them, plus dangling anchors. The rewrite itself is always a reviewed PR; nothing is committed automatically. Locally: `scripts/dpy.sh` cannot clone (the image has no git), so run `python3 scripts/docs_diff.py --old 2026.9 --new 2026.11` on a host with Python and git, or pass `--old-dir/--new-dir`. Self-test: `bash tests/test_docs_diff.sh`. The version is set only in `freqtrade-version.json`: skills state it once (`Pinned Freqtrade release: <tag>.`) and say "the pinned release" elsewhere. `scripts/bump_version.py NEW_TAG` rewrites image tags, pinned lines, footers and the pin files (workflows, `scripts/dpy.sh`, tests, README) and writes nothing if a hand-written version is left. `scripts/validate_skills.py` fails on a stale or floating image tag (`latest`, `develop`, `stable`, untagged) and on a hand-written version in skill prose. Self-test: `bash tests/test_bump_version.sh`.
