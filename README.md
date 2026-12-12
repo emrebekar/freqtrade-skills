@@ -1,5 +1,13 @@
 # Freqtrade Skills
 
+**Describe your trading goal in one sentence, get a validated Freqtrade strategy, or an honest "not reachable".**
+
+```
+/ft-goal "3% a month, max 10% drawdown, futures, can short"
+```
+
+The goal finder checks the goal is realistic, sets up a dry-run project, downloads two years of data, tunes six tested strategy templates on the first 70%, runs the lookahead/recursive gate and robustness checks on each, and judges the finalists once on the last 30% they never saw. It never starts a bot or turns dry-run off. Not affiliated with the Freqtrade project.
+
 Agent Skills (the open `SKILL.md` format) that help an AI coding agent develop [Freqtrade](https://www.freqtrade.io) strategies: set up and configure a bot, write strategies and callbacks, backtest, tune with hyperopt, use FreqAI, migrate old strategies, and check for lookahead bias and recursive-indicator bugs before anything runs on a live account. The skills work in any harness that supports Agent Skills; for the rest, `AGENTS.md` indexes them.
 
 ## Skills
@@ -15,7 +23,8 @@ Agent Skills (the open `SKILL.md` format) that help an AI coding agent develop [
 | `freqtrade-hyperopt` | tune parameters, pick spaces and loss functions, avoid overfitting |
 | `freqtrade-freqai` | build FreqAI machine-learning strategies and avoid training leakage |
 | `freqtrade-migration` | move old (interface v2) strategies and configs to v3 |
-| `freqtrade-workflow` | run a whole flow in one go: new strategy, migrate, quick backtest or validate, with the gate built in |
+| `freqtrade-workflow` | run a whole flow in one go: new strategy, migrate, quick backtest, validate or robust, with the gate built in |
+| `freqtrade-goal` | state a goal in plain words and let the agent find, validate and holdout-test a strategy for it |
 
 ## Commands and agents (Claude Code)
 
@@ -23,6 +32,7 @@ The `freqtrade-workflow` skill runs whole flows; in Claude Code these commands s
 
 | Command | What it does |
 |---------|--------------|
+| `/ft-goal "<goal>"` | turns a one-sentence goal into a dry-run-ready strategy and `goal-report.md`, after a feasibility check, hyperopt on a search window, the gate, robust checks and one holdout test; reports honestly when nothing qualifies |
 | `/ft-new <idea>` | writes a strategy from your idea, downloads data, backtests, runs the validation gate (fixing its own code, at most 3 rounds), reports, then offers hyperopt |
 | `/ft-migrate <file>` | migrates a v2 strategy to v3, checks it makes the same trades, runs the gate, reports |
 | `/ft-backtest [strategy] [timerange]` | finds config, strategy, timeframe and data by itself (default: last 90 days of downloaded data), backtests, reports; numbers are labeled unvalidated until the gate passes in the same conversation |
@@ -35,7 +45,7 @@ A safety hook backs that promise in Claude Code: it blocks `freqtrade trade` (dr
 
 ## Install
 
-Every skill is a folder under `skills/`. Install the ten folders by one of the routes below.
+Every skill is a folder under `skills/`. Install the eleven folders by one of the routes below.
 
 **Claude Code** (plugin marketplace):
 
