@@ -6,7 +6,7 @@ license: GPL-3.0
 
 # Freqtrade workflow (one-command flows)
 
-This skill chains the other freqtrade skills into four flows: `new`, `migrate`, `backtest`, `validate`. It holds the order of steps and the stop rules; the commands, options and fixes live in the skills it names. Pinned Freqtrade release: 2026.10.
+This skill chains the other freqtrade skills into four flows: `new`, `migrate`, `backtest`, `validate`. It holds the order of steps and the stop rules; the commands, options and fixes live in the skills it names. Pinned Freqtrade release: 2026.11.
 
 Rules (every flow):
 - A flow ends at a report. Never set `dry_run: false`, never start `freqtrade trade`, never write API keys or secrets into any file. Live trading is the user's separate, explicit decision (freqtrade-config).
@@ -108,4 +108,4 @@ Input: optional strategy.
 
 freqtrade-setup (install, data), freqtrade-config (config, pairlists), freqtrade-strategy, freqtrade-callbacks, freqtrade-backtesting, freqtrade-validation (the gate and its fixes), freqtrade-hyperopt, freqtrade-freqai, freqtrade-migration.
 
-Built from Freqtrade docs 2026.10 (4cf0351e08d26e96a6429ef48103b726bb230cf8). Source: https://github.com/freqtrade/freqtrade/tree/2026.10/docs
+Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs
