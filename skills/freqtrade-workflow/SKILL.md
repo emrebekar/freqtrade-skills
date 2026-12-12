@@ -47,7 +47,7 @@ freqtrade lookahead-analysis --strategy MyStrategy --timerange 20260801-20261001
 freqtrade recursive-analysis --strategy MyStrategy --timerange 20260801-20261001 -p BTC/USDT
 ```
 
-"Too few trades" is no verdict: widen the timerange and re-run, never call it a pass. On a failure, take fixes from the freqtrade-validation fix catalog, entries first, then exits, then indicators, and re-run both checks after every change. At most 3 fix rounds; still failing after round 3, stop and report what is left with its evidence. Who edits:
+If `recursive-analysis` stops because a default startup value exceeds the exchange's candle limit (OKX 5m: 1499), re-run with `--startup-candle` values up to that limit (freqtrade-validation). "Too few trades" is no verdict: widen the timerange and re-run, never call it a pass. On a failure, take fixes from the freqtrade-validation fix catalog, entries first, then exits, then indicators, and re-run both checks after every change. At most 3 fix rounds; still failing after round 3, stop and report what is left with its evidence. Who edits:
 - Code this flow wrote (`new`): apply the fixes yourself.
 - The user's own code (`validate`, `migrate`): show each proposed fix with its evidence, apply it only after the user confirms, and copy the file to `<name>.py.bak` before the first edit, unless the flow already made that backup (`migrate` keeps its step-1 backup of the original and never overwrites it).
 
