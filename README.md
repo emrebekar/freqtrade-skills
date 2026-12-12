@@ -30,6 +30,8 @@ The `freqtrade-workflow` skill runs whole flows; in Claude Code these commands s
 
 Two agents support them: `freqtrade-runner` runs long freqtrade commands and returns only the summary, so the conversation stays small; `strategy-reviewer` reads a strategy for lookahead patterns before the gate runs. No flow sets `dry_run: false` or starts a bot. In other agents, ask for the flow by name ("use freqtrade-workflow, backtest flow") and the skill does the same without the shortcuts.
 
+A safety hook backs that promise in Claude Code: it blocks `freqtrade trade` (dry-run included), `docker compose up`, `docker compose run ... trade`, and any write or command that sets `"dry_run": false`. Backtests, analysis and data commands are not affected. Start a bot yourself when you decide to.
+
 ## Install
 
 Every skill is a folder under `skills/`. Install the ten folders by one of the routes below.

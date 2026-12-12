@@ -36,6 +36,8 @@ jobs:
         run: bash tests/test_docs_diff.sh
       - name: check_cli self-tests
         run: bash tests/test_check_cli.sh
+      - name: safety hook self-tests
+        run: bash tests/test_hooks.sh
 
   matrix:
     runs-on: ubuntu-latest
