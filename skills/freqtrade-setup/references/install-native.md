@@ -5,7 +5,7 @@ Source: docs/installation.md#installation-with-conda
 
 # Native installation (without Docker)
 
-Docker is recommended. Windows users: the docs strongly recommend Docker, or WSL (then follow the Ubuntu steps); native Windows only via `setup.ps1`. On ARM64 (Apple M1, Oracle VM) use Docker: native install there is not supported.
+Docker is recommended. Windows users: the docs strongly recommend Docker, or WSL (then follow the Ubuntu steps); native Windows only via `setup.ps1`. On ARM64 (Apple M1, Oracle VM) use Docker: native install there is not supported. 32bit Raspberry Pi (armhf): docker images are no longer provided, so install natively (it can take hours; the docs recommend a 64bit arm64 OS and its docker image where possible).
 
 Requirements: Python >= 3.12 (64-bit) or `uv`, pip, git, python headers (`python3-dev`), a clock synchronized by NTP. A virtualenv is recommended.
 
@@ -17,7 +17,7 @@ cd freqtrade
 git checkout stable
 ```
 
-`stable` is the last release; `develop` has the newest features. To match the skills in this repo use the pinned release (`git checkout 2026.10`). Installing from pypi (`pip install freqtrade`) needs ta-lib installed beforehand and is not the recommended route.
+`stable` is the last release; `develop` has the newest features. To match the skills in this repo use the pinned release (`git checkout 2026.11`). Installing from pypi (`pip install freqtrade`) needs ta-lib installed beforehand and is not the recommended route.
 
 ## Debian/Ubuntu dependencies
 

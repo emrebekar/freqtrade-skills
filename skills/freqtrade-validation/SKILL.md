@@ -6,7 +6,7 @@ license: GPL-3.0
 
 # Freqtrade validation (safety gate)
 
-Every other freqtrade skill routes here. A strategy is not "done", and its backtest or hyperopt numbers do not count, until `lookahead-analysis` and `recursive-analysis` pass. Pinned Freqtrade release: 2026.10. Users trade real money: be strict, and never overstate what a pass proves.
+Every other freqtrade skill routes here. A strategy is not "done", and its backtest or hyperopt numbers do not count, until `lookahead-analysis` and `recursive-analysis` pass. Pinned Freqtrade release: 2026.11. Users trade real money: be strict, and never overstate what a pass proves.
 Sample outputs and trade counts in this skill and its references were observed on Binance sample data (2026-07..10), before the repo test data moved to OKX; rerun the commands on your data, expect different numbers.
 
 Rules:
@@ -120,4 +120,4 @@ Only then suggest a dry run. Live trading is the user's separate, explicit decis
 
 freqtrade-strategy (indicators, signals, startup candles), freqtrade-callbacks (callbacks read the dataframe, so they inherit its bias), freqtrade-backtesting (running and reading backtests), freqtrade-config (pairlists, order types), freqtrade-setup (download data).
 
-Built from Freqtrade docs 2026.10 (4cf0351e08d26e96a6429ef48103b726bb230cf8). Source: https://github.com/freqtrade/freqtrade/tree/2026.10/docs
+Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs

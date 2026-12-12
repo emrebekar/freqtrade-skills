@@ -6,7 +6,7 @@ license: GPL-3.0
 
 # Freqtrade hyperopt
 
-Hyperopt runs the backtester many times with different parameter values and keeps the combination that minimizes a loss function. Pinned Freqtrade release: 2026.10. It needs the same historical data as backtesting. Users trade real money: hyperopt is the step where overfitting happens, so say plainly what its output does and does not prove. The example `HyperoptExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) and the custom loss ([tests/hyperopt_losses/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/hyperopt_losses/)) were run on the repo's test data (BTC/USDT and ETH/USDT, 5m, 2026-08-01 to 2026-10-01). They are teaching examples, not profitable strategies; never present their numbers as a result.
+Hyperopt runs the backtester many times with different parameter values and keeps the combination that minimizes a loss function. Pinned Freqtrade release: 2026.11. It needs the same historical data as backtesting. Users trade real money: hyperopt is the step where overfitting happens, so say plainly what its output does and does not prove. The example `HyperoptExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) and the custom loss ([tests/hyperopt_losses/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/hyperopt_losses/)) were run on the repo's test data (BTC/USDT and ETH/USDT, 5m, 2026-08-01 to 2026-10-01). They are teaching examples, not profitable strategies; never present their numbers as a result.
 Sample outputs and trade counts in this skill and its references were observed on Binance sample data (2026-07..10), before the repo test data moved to OKX; rerun the commands on your data, expect different numbers.
 
 Rules:
@@ -97,4 +97,4 @@ Only then suggest a dry run. Live trading is the user's separate, explicit decis
 
 freqtrade-validation (the gate, lookahead and recursive checks), freqtrade-backtesting (read and compare backtests), freqtrade-strategy (signals, ROI, stoploss), freqtrade-config (config overrides, protections), freqtrade-setup (download data).
 
-Built from Freqtrade docs 2026.10 (4cf0351e08d26e96a6429ef48103b726bb230cf8). Source: https://github.com/freqtrade/freqtrade/tree/2026.10/docs
+Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs
