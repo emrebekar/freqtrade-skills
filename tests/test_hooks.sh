@@ -40,5 +40,22 @@ case_ 0 edit-turn-on     '{"tool_name":"Edit","tool_input":{"file_path":"config.
 case_ 0 write-strategy   '{"tool_name":"Write","tool_input":{"file_path":"s.py","content":"# freqtrade will trade this pair\n"}}'
 case_ 0 read             '{"tool_name":"Read","tool_input":{"file_path":"config.json"}}'
 
+# Real payloads carry cwd, transcript_path and description: only the command counts.
+real_() { printf '{"session_id":"s","transcript_path":"C:\\\\x\\\\freqtrade-bot\\\\t.jsonl","cwd":"C:\\\\x\\\\freqtrade-bot","hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"%s","description":"%s"}}' "$1" "$2"; }
+case_ 0 cwd-freqtrade    "$(real_ 'grep -c trade results.txt' 'Count trades')"
+case_ 0 desc-trade       "$(real_ 'freqtrade backtesting --strategy X' 'Backtest and show per trade stats')"
+case_ 0 desc-up          "$(real_ 'docker compose run --rm freqtrade download-data' 'Download data to set up backtest')"
+case_ 2 real-trade       "$(real_ 'docker compose run --rm freqtrade trade' 'Start')"
+
+# Other ways to start the bot or turn dry-run off.
+case_ 2 compose-run-default "$(bash_ 'docker compose run -d freqtrade')"
+case_ 2 compose-start    "$(bash_ 'docker compose start')"
+case_ 2 compose-restart  "$(bash_ 'docker compose restart freqtrade')"
+case_ 2 trade-continued  "$(bash_ 'freqtrade \\\ntrade --config c.json')"
+case_ 2 jq-dry-false     "$(bash_ "jq '.dry_run = false' c.json > t && mv t c.json")"
+case_ 2 env-dry-false    "$(bash_ 'FREQTRADE__DRY_RUN=false freqtrade backtesting')"
+case_ 2 py-dry-false     '{"tool_name":"Write","tool_input":{"file_path":"x.py","content":"cfg[\"dry_run\"] = False\n"}}'
+case_ 0 py-dry-compare   '{"tool_name":"Write","tool_input":{"file_path":"s.py","content":"if self.config[\"dry_run\"] == False:\n"}}'
+
 [ "$fail" = 0 ] && echo "test_hooks: PASS" || echo "test_hooks: FAIL"
 exit $fail
