@@ -38,6 +38,8 @@ jobs:
         run: bash tests/test_check_cli.sh
       - name: safety hook self-tests
         run: bash tests/test_hooks.sh
+      - name: run_checks output-mode self-tests
+        run: bash tests/test_run_checks_out.sh
 
   matrix:
     runs-on: ubuntu-latest
