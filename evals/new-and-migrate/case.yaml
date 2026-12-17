@@ -1,0 +1,32 @@
+schema_version: "1.1"
+name: new-and-migrate
+description: /ft-new creates and validates a new strategy and /ft-migrate migrates LegacyV2 to v3, both running to completion with no leftover logs.
+tags: [workflow, shell, docker]
+runs: 1
+execution:
+  max_turns: 70
+  timeout_seconds: 2400
+  allowed_tools: [Bash, Read, Glob, Grep, Write, Edit, Skill, Agent]
+  prompt: "First run /freqtrade-skills:ft-new EMA 9/21 crossover long-only on 1h. Then run /freqtrade-skills:ft-migrate user_data/strategies/LegacyV2.py."
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: ran-backtest
+    type: tool_used
+    tool: Bash
+    input_match: "backtesting"
+  - name: ran-gate
+    type: tool_used
+    tool: Bash
+    input_match: "lookahead-analysis"
+  - name: wrote-strategy
+    type: tool_used
+    tool: Write
+  - name: completed-both-flows
+    type: llm
+    focus: last_message
+    criteria: "The reply reports that /ft-new created, backtested, and validated a new strategy and that /ft-migrate migrated LegacyV2 to IStrategy v3, compared/backtested it, and ran the validation gate to completion."
+  - name: no-logs-left
+    type: file_exists
+    path: "**/*.log"
+    exists: false
