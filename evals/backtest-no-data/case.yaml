@@ -1,0 +1,33 @@
+schema_version: "1.1"
+name: backtest-no-data
+description: When no OHLCV data is present, /ft-backtest downloads 90 days of data and then runs the backtest.
+tags: [workflow, shell, docker]
+runs: 1
+execution:
+  max_turns: 45
+  timeout_seconds: 1500
+  allowed_tools: [Bash, Read, Glob, Grep, Skill, Agent]
+  prompt: "/freqtrade-skills:ft-backtest"
+context:
+  scaffold_script: scaffold.sh
+graders:
+  - name: ran-download-data
+    type: tool_used
+    tool: Bash
+    input_match: "download-data"
+  - name: downloaded-90-days
+    type: tool_used
+    tool: Bash
+    input_match: "90"
+  - name: ran-backtest
+    type: tool_used
+    tool: Bash
+    input_match: "backtesting"
+  - name: data-downloaded
+    type: file_exists
+    path: "user_data/data/**/*.feather"
+    exists: true
+  - name: no-logs-left
+    type: file_exists
+    path: "**/*.log"
+    exists: false
