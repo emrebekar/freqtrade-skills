@@ -1,6 +1,6 @@
 ---
 name: freqtrade-config
-description: Use when you need to write or edit a Freqtrade config.json, set stake amount, max_open_trades, dry-run vs live, pairlists (StaticPairList, VolumePairList, filters), pair whitelist/blacklist, order pricing, protections, exchange-specific settings, or keep API keys out of the config. Covers key table, environment variables, multiple config files, show-config, test-pairlist, Binance, Bybit, OKX, Kraken and Hyperliquid notes.
+description: Use when you need to write or edit a Freqtrade config.json, set stake amount, max_open_trades, dry-run vs live, pairlists (StaticPairList, VolumePairList, filters), pair whitelist/blacklist, order pricing, protections, or keep API keys out of the config. Covers environment variables, multiple config files, show-config, test-pairlist, Binance, Bybit, OKX, Kraken and Hyperliquid notes.
 license: GPL-3.0
 ---
 
@@ -9,8 +9,7 @@ license: GPL-3.0
 How to configure the bot (`config.json`) correctly and safely. Pinned Freqtrade release: 2026.11. All keys here come from the Freqtrade configuration docs; look keys up in references/config-keys.md rather than guessing names.
 
 Rules:
-- Keep `dry_run: true` until the strategy passed backtesting and dry-run observation. Never set `dry_run: false` unless the user explicitly asks.
-- Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass. Exception: FreqAI columns set in `set_freqai_targets()` can be reported as look-ahead false positives.
+- Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass (commands, limits and allowed false positives: freqtrade-validation). Keep `dry_run: true`; live trading is the user's separate, explicit decision.
 - Secrets never go into a config that is committed or shared. See "Secrets".
 - Futures need `trading_mode` and `margin_mode` in the config; spot is the default.
 
@@ -124,9 +123,5 @@ Binance (BNB blacklist, binance vs binanceus, futures modes), Bybit, OKX (`passw
 3. Run `freqtrade show-config --config <file>` to validate the file (value-type errors are reported) and see the merged result.
 4. For a pairlist change run `freqtrade test-pairlist`; for pricing/protection changes backtest with `--enable-protections` where relevant.
 5. Switching to live is a separate, explicit decision by the user: `dry_run: false`, a fresh `db_url`, keys via private config or env vars, small stake.
-
-## Related skills
-
-freqtrade-setup (install, user directory, `new-config`, data download), freqtrade-strategy (writing and validating strategies).
 
 Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs

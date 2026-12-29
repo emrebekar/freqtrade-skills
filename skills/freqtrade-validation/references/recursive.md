@@ -36,28 +36,11 @@ It does not run the strategy or backtest; it only calculates indicators. It also
 
 ## Reading the table
 
-Real output (IndicatorsExample, `startup_candle_count = 200`, run with `--startup-candle 30 100 200 499`):
-
-```text
-┃     Indicators ┃      30 ┃     100 ┃ 200 (from strategy) ┃     499 ┃
-│            rsi │  1.504% │ -0.013% │             -0.000% │       - │
-│       ema_fast │ -0.000% │  0.000% │              0.000% │       - │
-│       ema_slow │    nan% │  0.013% │             -0.000% │  0.000% │
-│ volume_mean_12 │ -0.000% │       - │                   - │       - │
-│   bb_lowerband │  0.000% │  0.000% │              0.000% │  0.000% │
-```
-
-- Header cells are startup candle counts; cell values are variance against the benchmark.
-- `-` is no variance. `nan%` means the indicator cannot be calculated with so few candles (the docs' example: RSI length 30 needs more than 21 candles).
-- Docs: assess the table per indicator and decide whether the chosen `startup_candle_count` leaves a variance small enough that the indicator has no effect on entries and exits. Absolute zero (`-`) is not necessarily best, since some indicators need a very long startup to get there.
-- Repo rule ([`tests/check_results.py`](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/check_results.py), a repo choice because the docs give no number): fail when any indicator at the `(from strategy)` column differs by more than 0.5%, shows `nan%`, or the column or table is missing.
+Real output and how to read it: SKILL.md. Repo rule ([`tests/check_results.py`](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/check_results.py)): fail when any indicator at the `(from strategy)` column differs by more than 0.5%, shows `nan%`, or the column or table is missing.
 
 ## Caveats (docs)
 
 - Only the values of the last row are compared. Whether the difference changes your entries or exits is not evaluated.
-- The goal is low variance (so the recursion has no real impact on trading decisions), not necessarily exactly zero.
-- Only `populate_indicators` and `@informative` methods are calculated. Indicators computed in `populate_entry_trend` or `populate_exit_trend` are skipped (move them into `populate_indicators`).
-- Observed: on the lookahead-biased `LookaheadBad` fixture the command printed no result table. Fix lookahead bias first.
 - Can also be run via the REST API in webserver mode (`POST /api/v1/recursive_analysis`, poll `/api/v1/background/{job_id}`, read `GET /api/v1/recursive_analysis/{job_id}`). Only one lookahead or recursive analysis runs at a time.
 
 ## Choosing startup_candle_count

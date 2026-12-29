@@ -1,6 +1,6 @@
 ---
 name: freqtrade-setup
-description: Use when you need to install Freqtrade, set up a user_data directory, create a first config.json, generate a strategy file, or download and inspect historical candle data for backtesting. Covers Docker (recommended) and native install, create-userdir, new-config, new-strategy templates, download-data (--timerange, --timeframes, --trading-mode futures, --prepend), list-data and Kraken/Hyperliquid data limits.
+description: Use when you need to install Freqtrade, set up a user_data directory, create a first config.json, generate a strategy file, or download and inspect historical candle data for backtesting. Covers Docker and native install, create-userdir, new-config, new-strategy templates, download-data (--timerange, --timeframes, --trading-mode futures, --prepend), list-data and Kraken/Hyperliquid data limits.
 license: GPL-3.0
 ---
 
@@ -9,8 +9,8 @@ license: GPL-3.0
 Get from nothing to a working user directory, a dry-run config, a strategy file and downloaded data. Pinned Freqtrade release: 2026.11.
 
 Rules for every step below:
-- Start with `dry_run: true`. Never put exchange API keys in a config you commit or share (see the freqtrade-config skill).
-- Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass on it. The only blanket exception is FreqAI `set_freqai_targets()` columns (targets are expected to look ahead). Pairlist-dependent logic and limit orders with `custom_entry_price()`/`custom_exit_price()` can also give documented false positives; explain each to the user, never silently ignore.
+- Never put exchange API keys in a config you commit or share (see the freqtrade-config skill).
+- Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass (commands, limits and allowed false positives: freqtrade-validation). Keep `dry_run: true`; live trading is the user's separate, explicit decision.
 - Docker: pin the image to the release tag `freqtradeorg/freqtrade:2026.11` (or its `_plot`/`_freqai`/`_freqaitorch`/`_freqairl` flavour). Never use `latest` (it is the unreleased `develop` build), `develop*`, `stable*` or an image without a tag. Details: references/install-docker.md.
 - Backtests need data: download it first (below) and include the strategy's `startup_candle_count` extra candles before the timerange start.
 

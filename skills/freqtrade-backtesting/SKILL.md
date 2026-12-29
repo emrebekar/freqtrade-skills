@@ -1,18 +1,17 @@
 ---
 name: freqtrade-backtesting
-description: Use when you need to run, read or compare Freqtrade backtests, analyze entry and exit tags, or plot results. Covers freqtrade backtesting (--timerange, --timeframe-detail, --breakdown, --export trades/signals, --cache none, --enable-protections, --strategy-list), the report tables and summary metrics, the backtesting assumptions that limit trust in results, backtesting-analysis (--analysis-groups, --indicator-list), backtesting-show, plot-dataframe and plot-profit.
+description: Use when you need to run, read or compare Freqtrade backtests, analyze entry and exit tags, or plot results. Covers freqtrade backtesting (--timerange, --timeframe-detail, --breakdown, --export trades/signals, --cache none, --enable-protections, --strategy-list), report tables, summary metrics, backtesting assumptions, backtesting-analysis (--analysis-groups, --indicator-list), backtesting-show, plot-dataframe, plot-profit.
 license: GPL-3.0
 ---
 
 # Freqtrade backtesting
 
 Run a strategy over historical candles, read the result honestly, dig into which entries and exits made or lost money. Pinned Freqtrade release: 2026.11. Outputs shown below were produced by running the repo's teaching strategy `IndicatorsExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) on the repo's test data (BTC/USDT and ETH/USDT, 5m, 2026-08-01 to 2026-09-30). That strategy is not profitable in any meaningful sense; never present its numbers as a result.
-Sample outputs and trade counts in this skill and its references were observed on Binance sample data (2026-07..10), before the repo test data moved to OKX; rerun the commands on your data, expect different numbers.
+Sample outputs here and in the references come from older Binance data; expect different numbers.
 
 Rules:
-- Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass (see freqtrade-validation). A backtest of a biased strategy is meaningless, so run validation before trusting any number here. Exception: FreqAI columns set in `set_freqai_targets()` can be reported as look-ahead false positives.
+- Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass (commands, limits and allowed false positives: freqtrade-validation). Keep `dry_run: true`; live trading is the user's separate, explicit decision. A backtest of a biased strategy is meaningless.
 - A backtest result is an estimate under simplifying assumptions (see "Assumptions"). The docs say it never replaces dry-run. Never describe backtest profit as expected profit.
-- Keep `dry_run: true`. Never set `dry_run: false` unless the user explicitly asks.
 - Do not report numbers you did not run. Quote the actual output, with the timerange, pairs and fee settings used.
 
 ## Workflow
@@ -114,7 +113,6 @@ Backtesting does not know what happened inside a candle. The docs list these ass
 ## Analysis, show, plot
 
 ```bash
-freqtrade backtesting --strategy IndicatorsExample --timerange 20260801-20261001 --export signals --cache none
 freqtrade backtesting-analysis --analysis-groups 0 1 2 5 --indicator-list rsi bb_lowerband
 freqtrade backtesting-show --breakdown weekday
 ```
@@ -131,28 +129,5 @@ freqtrade backtesting-show --breakdown weekday
 freqtrade plot-dataframe --strategy IndicatorsExample -p BTC/USDT --timerange 20260801-20260805 --indicators1 ema_fast ema_slow --indicators2 rsi
 freqtrade plot-profit --strategy IndicatorsExample
 ```
-
-## Validation gate
-
-Before reporting the strategy as done:
-
-1. The backtest runs without errors and produces trades; exit reasons and tags were looked at.
-2. `lookahead-analysis` reports no bias. The only blanket exception is FreqAI `set_freqai_targets()` columns. Pairlist-dependent logic and limit orders with `custom_entry_price()` or `custom_exit_price()` can also give documented false positives; each must be explained to the user, never silently ignored.
-3. `recursive-analysis` shows near-zero variance at the declared `startup_candle_count` (the project checks use at most 0.5%; this is a repo choice, the docs give no number); otherwise raise `startup_candle_count`.
-4. Only after 1 to 3, suggest a dry run. Live trading is the user's separate, explicit decision.
-
-Details and fixes: freqtrade-validation.
-
-## References
-
-- references/commands.md - backtesting options, timerange formats, result files, cache, multiple strategies, docs inconsistencies
-- references/results.md - every report table and summary metric with its docs definition
-- references/assumptions.md - backtesting assumptions, trading limits, `--timeframe-detail`
-- references/analysis.md - `backtesting-analysis` groups and options, `backtesting-show`, notebooks
-- references/plotting.md - `plot-dataframe`, `plot-profit`, `plot_config`, plot image
-
-## Related skills
-
-freqtrade-setup (download data), freqtrade-config (fees, pairlists, protections), freqtrade-strategy (signals, ROI, stoploss), freqtrade-callbacks (callbacks and their backtest behavior), freqtrade-validation (lookahead, recursive, fix catalog, hyperopt gating).
 
 Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs

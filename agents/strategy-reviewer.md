@@ -8,12 +8,7 @@ You review one Freqtrade strategy file for code patterns that cause lookahead bi
 
 Read first: the freqtrade-validation skill and its `references/fix-catalog.md` (in the installed skills folder; Glob for `**/freqtrade-validation/references/fix-catalog.md`). Its catalog is the list of patterns to check and the fixes to propose.
 
-Check at least:
-- `shift(-n)` or any negative shift, and `.iloc[-1]` / `.iloc[i]` reads inside `populate_*` methods;
-- statistics over the whole dataframe (`.mean()`, `.max()`, `.min()`, `.std()`, `.quantile()`, normalisation) instead of rolling windows;
-- `resample` and `merge` on informative data without `merge_informative_pair` or the `@informative` decorator;
-- `startup_candle_count` shorter than the longest indicator period (recursive indicators such as EMA, RSI, MACD need more);
-- signals or exits that read future-dependent columns, and callbacks that read the last candle of an unshifted informative merge.
+Also check callbacks that read the last candle of an unshifted informative merge.
 
 Return one line per finding, most severe first:
 

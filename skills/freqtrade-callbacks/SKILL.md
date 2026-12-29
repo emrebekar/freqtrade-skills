@@ -1,17 +1,16 @@
 ---
 name: freqtrade-callbacks
-description: Use when you need to add Freqtrade strategy callbacks that react to trade state - custom_stoploss (trailing, stoploss_from_open, stoploss_from_absolute), custom_exit, custom_roi, custom_stake_amount, adjust_trade_position (DCA, partial exit), confirm_trade_entry, confirm_trade_exit, custom_entry_price, custom_exit_price, check_entry_timeout, adjust_order_price, order_filled, leverage, bot_start, bot_loop_start. Covers exact signatures, return values, backtest versus live behavior and a decision table.
+description: Use when you need to add Freqtrade strategy callbacks that react to trade state - custom_stoploss (trailing, stoploss_from_open, stoploss_from_absolute), custom_exit, custom_roi, custom_stake_amount, adjust_trade_position (DCA, partial exit), confirm_trade_entry, confirm_trade_exit, custom_entry_price, custom_exit_price, check_entry_timeout, adjust_order_price, order_filled, leverage, bot_start, bot_loop_start. Covers signatures, return values, backtest versus live behavior.
 license: GPL-3.0
 ---
 
 # Freqtrade strategy callbacks
 
 Callbacks are strategy methods the bot calls "whenever needed" (during a trade, or when entering or exiting), unlike `populate_*` which are vectorized. Pinned Freqtrade release: 2026.11. The example classes `CallbacksExample` and `PositionAdjustExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) were run through backtesting, `lookahead-analysis` and `recursive-analysis` on test data, and the backtest exports were inspected to confirm each callback fired (see "What the tests showed"). They are teaching examples, not profitable strategies; never present them as such.
-Sample outputs and trade counts in this skill and its references were observed on Binance sample data (2026-07..10), before the repo test data moved to OKX; rerun the commands on your data, expect different numbers.
+Sample outputs here and in the references come from older Binance data; expect different numbers.
 
 Rules:
-- Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass. Exception: FreqAI columns set in `set_freqai_targets()` can be reported as look-ahead false positives. A pass does not prove the strategy is clean; it only checks signals that fired in the tested timerange.
-- Keep `dry_run: true`. Never set `dry_run: false` unless the user explicitly asks.
+- Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass (commands, limits and allowed false positives: freqtrade-validation). Keep `dry_run: true`; live trading is the user's separate, explicit decision.
 - Copy signatures from the references exactly, including type hints and `**kwargs`. Do not invent parameters. Leave `**kwargs` in every callback so future parameters do not break the strategy.
 - Keep callbacks fast. Do not call the network or do heavy computation in them. Use `current_time`, never `datetime.now()`, or backtesting breaks.
 - Read the user's existing strategy first; add only the callback that was asked for.
@@ -44,7 +43,7 @@ If a plain signal, `minimal_roi` or `stoploss` does the job, use those: they are
 3. Write the logic with `current_time`, `trade` and `self.dp.get_analyzed_dataframe(pair, self.timeframe)` for indicator values (`dataframe.iloc[-1]` is allowed in callbacks, not in `populate_*`).
 4. Backtest and make the callback visible: look at exit reasons, order tags, `trade.stake_amount`, or log a line. Do not assume it fired. See freqtrade-backtesting.
 5. Remember that backtesting calls each callback at most once per candle (once per detail candle with `--timeframe-detail`), while live calls most of them about every 5 seconds. Strict conditions avoid repeated live actions.
-6. Run the validation gate below.
+6. Run the freqtrade-validation gate. Callbacks that read the dataframe are only as safe as the indicators in it.
 
 ## Tested example: all callbacks together
 
@@ -113,29 +112,5 @@ Backtest of 2026-08-01 to 2026-10-01, BTC/USDT and ETH/USDT, 5m, from the export
 - `custom_stake_amount`: trades tagged `ema_cross` had stake about 50 USDT, `rsi_bb_low` about 100 USDT (config stake 100).
 - `confirm_trade_entry`: returned False 27 times (logged); the backtest summary line "Rejected Entry signals" still showed 0, so do not count confirm rejections from that line.
 - `bot_start` and `bot_loop_start` logged. `adjust_trade_position`: 24 of 95 trades had two entry orders (tag `dca_1`) and 20 had a partial exit (tag `half_profit`).
-
-## Validation gate
-
-Before reporting the strategy as done:
-
-1. The strategy loads (`freqtrade list-strategies`) and backtests without errors and with trades; the callback actually fired (see step 4 of the workflow).
-2. `lookahead-analysis` reports no bias (`has_bias` No, no biased entry/exit signals or indicators). The only blanket exception is FreqAI `set_freqai_targets()` columns. Pairlist-dependent logic and limit orders with `custom_entry_price()`/`custom_exit_price()` can also give documented false positives; explain each to the user, never silently ignore.
-3. `recursive-analysis` shows near-zero variance (the project checks use at most 0.5% at the declared `startup_candle_count`); otherwise raise `startup_candle_count`, not the tolerance.
-4. Only after 1 to 3, suggest a dry run. Live trading is the user's separate, explicit decision.
-
-Callbacks that read the dataframe (`self.dp.get_analyzed_dataframe`) are only as safe as the indicators in it. Details of these commands: freqtrade-validation.
-
-## References
-
-- references/bot-loop.md - `bot_start`, `bot_loop_start`, execution order live and in backtesting
-- references/stoploss.md - `custom_stoploss`, `after_fill`, `stoploss_from_open`, `stoploss_from_absolute`, examples
-- references/exit-roi.md - `custom_exit`, `custom_roi`
-- references/stake-position.md - `custom_stake_amount`, `adjust_trade_position`, `leverage`
-- references/confirm.md - `confirm_trade_entry`, `confirm_trade_exit`
-- references/orders.md - custom prices, timeouts, `adjust_order_price`, `order_filled`
-
-## Related skills
-
-freqtrade-strategy (signals, ROI, static stoploss, Trade object), freqtrade-config (stake amount, order types, unfilledtimeout), freqtrade-backtesting (run backtests, read exit reasons), freqtrade-validation (lookahead, recursive, hyperopt gating).
 
 Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs

@@ -1,6 +1,6 @@
 ---
 name: freqtrade-goal
-description: Use when a user states a trading goal in plain words (for example "1% a day, max 10% loss, futures, can short") and wants Freqtrade to find a strategy for it, even with no Freqtrade experience. Covers turning the sentence into measurable targets, a feasibility check before any work, setup of a dry-run project, two years of data split into a search window and an untouched holdout, six tested strategy templates (trend, mean reversion, breakout, momentum, volatility squeeze, range), hyperopt with a drawdown-aware loss, the validation gate and robust checks per candidate, a one-shot holdout test, choosing a winner honestly, and the goal-report.md it delivers.
+description: Use when a user states a trading goal in plain words (for example "1% a day, max 10% loss, futures, can short") and wants Freqtrade to find a strategy for it, even with no Freqtrade experience. Checks feasibility, searches six strategy templates with hyperopt, validates, tests once on a holdout and writes goal-report.md.
 license: GPL-3.0
 ---
 
@@ -101,9 +101,5 @@ Keep the chosen strategy and its params JSON in `strategies/`; delete the other 
 - the gap to the goal, if any;
 - limits: backtest assumptions (freqtrade-backtesting), no slippage model, past data;
 - next step: run it in dry-run for several weeks and compare with the holdout before any live decision. Show the command for the user to run; do not run it.
-
-## Related skills
-
-freqtrade-workflow (shared steps, gate, robust flow), freqtrade-setup, freqtrade-config, freqtrade-hyperopt, freqtrade-validation, freqtrade-backtesting, freqtrade-strategy.
 
 Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs

@@ -1,17 +1,16 @@
 ---
 name: freqtrade-freqai
-description: Use when you need to build, configure, train, backtest or debug a FreqAI (machine learning) Freqtrade strategy, pick a FreqAI model, or check an ML strategy for leakage. Covers the freqai config block (train_period_days, backtest_period_days, identifier, feature_parameters, data_split_parameters, model_training_parameters), feature_engineering_expand_all/expand_basic/standard, set_freqai_targets, the % and & prefixes, include_timeframes, include_corr_pairlist, include_shifted_candles, indicator_periods_candles, do_predict and DI_values, sliding-window retraining and --freqaimodel, model and prediction reuse by identifier, purge_old_models, outlier handling (DI, SVM, DBSCAN, PCA), list-freqaimodels, reinforcement learning, and look-ahead pitfalls specific to FreqAI.
+description: Use when you need to build, configure, train, backtest or debug a FreqAI (machine learning) Freqtrade strategy, pick a FreqAI model, or check an ML strategy for leakage. Covers the freqai config block (train_period_days, backtest_period_days, identifier, feature_parameters, data_split_parameters, model_training_parameters), feature_engineering_expand_all/expand_basic/standard, set_freqai_targets, % and & prefixes, include_timeframes, include_corr_pairlist, include_shifted_candles, indicator_periods_candles, do_predict, DI_values, retraining, --freqaimodel, list-freqaimodels, purge_old_models, outliers (DI, SVM, DBSCAN, PCA), reinforcement learning.
 license: GPL-3.0
 ---
 
 # Freqtrade FreqAI
 
 FreqAI trains a model on your features to predict targets (labels) you define, retrains it on a sliding window, and hands the predictions back to the strategy as dataframe columns. Pinned Freqtrade release: 2026.11. Users trade real money and ML adds new ways to fool yourself: labels look into the future on purpose, a backtest hides retraining assumptions, and the usual look-ahead check cannot see most feature bugs. State plainly what a pass does not prove. The example `FreqaiExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) was run on the repo's test data; it is a teaching example, not a profitable strategy, never present its numbers as a result (it lost money in the test range).
-Sample outputs and trade counts in this skill and its references were observed on Binance sample data (2026-07..10), before the repo test data moved to OKX; rerun the commands on your data, expect different numbers.
+Sample outputs here and in the references come from older Binance data; expect different numbers.
 
 Rules:
-- Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass. Exception: FreqAI columns set in `set_freqai_targets()` can be reported as look-ahead false positives (docs: "not biased and can safely be ignored"). That is the only blanket exception: pairlist-dependent logic and limit orders with `custom_entry_price()`/`custom_exit_price()` can also give documented false positives; explain each, never silently ignore. Read "Validation gate" below: both commands are much weaker on FreqAI strategies than on plain ones.
-- Keep `dry_run: true`. Live trading is the user's separate, explicit decision.
+- Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass (commands, limits and allowed false positives: freqtrade-validation). Keep `dry_run: true`; live trading is the user's separate, explicit decision. Both commands are much weaker on FreqAI strategies: see "Validation gate" below.
 - The `&` prefix on a target is not a free pass. Docs: `set_freqai_targets()` columns are false positives. Repo-observed on the pinned release (a repo rule, not a docs rule): FreqAI's own outputs are flagged too, exact list `do_predict`, `DI_values`, `enter_long`, `enter_short`, `exit_long`, `exit_short`, `enter_tag`, `exit_tag` (only `do_predict`, `enter_long`, `exit_long`, `enter_tag`, `exit_tag` were observed; the rest are symmetric, unobserved), and they are acceptable only when at least one `&` column is also flagged and the biased entry/exit signal counts are 0. Any other flagged column, even one computed from predictions (for example the docs' `target_roi`), is a finding to explain.
 - Features must not use future data. Backtesting computes `feature_engineering_*()` once over the whole training range (docs), so a feature with `shift(-n)` leaks. Only labels may look ahead.
 - Same `identifier` means saved predictions are reused: after any change to features or labels use a new `identifier` (docs), or delete the models folder.
@@ -94,26 +93,9 @@ Required: `startup_candle_count`, `populate_indicators()` calling `self.freqai.s
 Before reporting a FreqAI strategy as done, show the user:
 
 1. The training log: windows, number of features and data points, no unexpected NaN drops, the model name and `identifier`.
-2. `lookahead-analysis`: 0 biased entry/exit signals; flagged columns limited to the `set_freqai_targets()` columns (`&`, docs) and, repo-observed, FreqAI's own outputs (`do_predict`, `DI_values`, `enter_long`, `enter_short`, `exit_long`, `exit_short`, `enter_tag`, `exit_tag`), only when an `&` column is also flagged. The only blanket docs exception is FreqAI `set_freqai_targets()` columns; pairlist-dependent logic and limit orders with `custom_*_price` can also give documented false positives, each explained, never silently ignored. Any other flagged column (a `%%` feature, a column computed from predictions) is an open finding.
+2. `lookahead-analysis`: 0 biased entry/exit signals, and flagged columns limited to those the `&` rule at the top allows. Any other flagged column (a `%%` feature, a column computed from predictions) is an open finding.
 3. `recursive-analysis`: run it, and say that for FreqAI it only lists model outputs and does not assess the features. The repo harness prints `NOT ASSESSED` for this case rather than a pass. To test feature recursion, compute the same indicators in a plain strategy and run recursive-analysis there (a repo suggestion, not tested).
 4. A manual review of every `feature_engineering_*()` line, `populate_entry_trend()`, `populate_exit_trend()` and any code after `self.freqai.start()` against the leakage checklist. Under `--freqai` an inline leak in signal code is caught only by the biased entry/exit signal counts, and the tools cannot see `%` features at all.
 5. An out-of-sample backtest with a fresh `identifier`, with trade counts, and the honest limits: backtest retraining is simulated, fills are idealized, live retraining behavior was not tested.
-
-Only then suggest a dry run. Live trading is the user's separate, explicit decision.
-
-In the freqtrade-skills repository (/tests): `tests/run_checks.sh FreqaiExample --config tests/config.freqai.json --image freqtradeorg/freqtrade:2026.11_freqai --freqai --freqaimodel LightGBMRegressor` (about 3 minutes cold), [`tests/test_freqai_fixtures.sh`](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/test_freqai_fixtures.sh) for the false-negative and flagged fixtures.
-
-## References
-
-- references/config.md - the `freqai` block, required keys, tested minimal config, pairlist and data notes
-- references/feature-engineering.md - feature and target functions (tested code), prefixes, expansion, `metadata`, startup candles, dataframe keys
-- references/running.md - backtesting, retraining windows, data range math, model and prediction reuse, live, hyperopt, observed behavior
-- references/models.md - `list-freqaimodels` output, regressors vs classifiers, custom models, PyTorch
-- references/reinforcement-learning.md - RL overview, `rl_config`, rewards (untested)
-- references/parameters.md - FreqAI parameter table with defaults, outlier methods, doc inconsistencies
-
-## Related skills
-
-freqtrade-validation (the gate, lookahead and recursive checks), freqtrade-backtesting (read backtests), freqtrade-hyperopt (thresholds only), freqtrade-strategy (signals, ROI, stoploss), freqtrade-config (config keys, pairlists), freqtrade-setup (install, data download).
 
 Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs

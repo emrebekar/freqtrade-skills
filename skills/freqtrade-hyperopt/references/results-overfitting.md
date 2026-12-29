@@ -119,6 +119,6 @@ Better still (repo advice, untested here): several consecutive windows, and a fi
 
 ## Gate before the numbers count
 
-Optimized parameters count only after the optimized strategy (strategy file plus the parameters actually loaded) passes freqtrade-validation: `lookahead-analysis` and `recursive-analysis`, re-run after the parameters are applied, on the same files you will backtest. Hyperopt can push a parameter into a region where an indicator is biased or recursive-unstable (for example a longer period needs a larger `startup_candle_count`). Raise `startup_candle_count` for the largest period in the search space, not for the default.
+Re-run the freqtrade-validation gate after the parameters are applied, on the same files you will backtest. Hyperopt can push a parameter into a region where an indicator is biased or recursive-unstable (for example a longer period needs a larger `startup_candle_count`). Raise `startup_candle_count` for the largest period in the search space, not for the default.
 
 Observed, in the freqtrade-skills repository (/tests): `tests/run_checks.sh HyperoptExample --strategy-path tests/out/hyperopt/strategies` (the optimized copy with its JSON): backtest OK, lookahead OK, recursive OK (startup 400, all indicators <= 0.5%).

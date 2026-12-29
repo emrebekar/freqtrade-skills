@@ -1,6 +1,6 @@
 ---
 name: freqtrade-workflow
-description: Use when you want to run a whole Freqtrade flow in one go instead of step by step - new (idea to validated, backtested strategy), migrate (old v2 strategy to v3 with a same-trades check), backtest (quick backtest that finds config, strategy, timeframe and data by itself), validate (lookahead and recursive gate with fix rounds) or robust (stress test: three windows, double fee, timeframe-detail, pair share, robust or fragile verdict). Covers environment, config, strategy and data detection, the validation gate with a fix-round limit, gate state, the end report, and delegation to the freqtrade-runner and strategy-reviewer agents where the harness has them.
+description: Use when you want to run a whole Freqtrade flow in one go - new (idea to validated strategy), migrate (v2 to v3 with a same-trades check), backtest (finds config, strategy and data by itself), validate (lookahead and recursive gate with fix rounds) or robust (stress test with a robust or fragile verdict).
 license: GPL-3.0
 ---
 
@@ -122,9 +122,5 @@ Input: optional strategy. Checks whether a result survives small changes to the 
 | detail | abs(detail profit - normal profit) is at most half of abs(normal profit) |
 
 7. Report: shared step 8 for the normal run, then the four checks with their numbers and pass, fail, `n/a` or `skipped`, the verdict, and the caveat that `robust` means the result held under these changes, not that it will hold live.
-
-## Related skills
-
-freqtrade-setup (install, data), freqtrade-config (config, pairlists), freqtrade-strategy, freqtrade-callbacks, freqtrade-backtesting, freqtrade-validation (the gate and its fixes), freqtrade-hyperopt, freqtrade-freqai, freqtrade-migration.
 
 Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs

@@ -1,6 +1,6 @@
 ---
 name: freqtrade-migration
-description: Use when you need to update an old Freqtrade strategy or config (interface v2 or earlier) to the current interface version 3, fix DEPRECATED warnings, rename buy/sell to entry/exit, or run freqtrade strategy-updater. Covers populate_buy_trend to populate_entry_trend, populate_sell_trend to populate_exit_trend, buy/sell/buy_tag columns to enter_long/exit_long/enter_tag, custom_sell, check_buy_timeout, sell_reason, use_sell_signal, order_types, unfilledtimeout, bid_strategy, INTERFACE_VERSION, removed features (populate_any_indicators, edge, hdf5, ticker_interval), the funding_rate column and 1h funding timeframe change, and checking that a migration kept the same trades.
+description: Use when you need to update an old Freqtrade strategy or config (interface v2 or earlier) to the current interface version 3, fix DEPRECATED warnings, rename buy/sell to entry/exit, or run freqtrade strategy-updater. Covers populate_buy_trend, populate_sell_trend, buy/sell/buy_tag columns, custom_sell, check_buy_timeout, sell_reason, use_sell_signal, order_types, unfilledtimeout, bid_strategy, INTERFACE_VERSION, removed features (populate_any_indicators, edge, hdf5, ticker_interval), the funding_rate column and 1h funding timeframe change, and checking for the same trades.
 license: GPL-3.0
 ---
 
@@ -9,8 +9,7 @@ license: GPL-3.0
 Updates old strategies and configs to the interface of the pinned Freqtrade release (strategy interface version 3). Pinned Freqtrade release: 2026.11. Users trade real money: a wrong rename can silently change trading behavior, so migrate in small steps and prove the result with a before and after backtest. The example pair ([tests/fixtures/strategies/LegacyV2.py](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/fixtures/strategies/LegacyV2.py) old, [tests/strategies/MigratedV3.py](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/MigratedV3.py) migrated) was run on the repo's test data (BTC/USDT and ETH/USDT, 5m, 2026-08-01 to 2026-10-01). Both are teaching examples, not profitable strategies; never present their numbers as a result.
 
 Rules:
-- Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass. Exception: FreqAI columns set in `set_freqai_targets()` can be reported as look-ahead false positives. That is the only blanket exception: pairlist-dependent logic and limit orders with `custom_entry_price()`/`custom_exit_price()` can also give documented false positives; explain each, never silently ignore. A pass does not prove the strategy is clean (see freqtrade-validation).
-- Keep `dry_run: true`. Never set `dry_run: false` unless the user explicitly asks.
+- Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass (commands, limits and allowed false positives: freqtrade-validation). Keep `dry_run: true`; live trading is the user's separate, explicit decision.
 - Migration is renaming plus new arguments, not a redesign. Do not change signal logic, ROI, stoploss or parameters while migrating; propose those separately.
 - Keep a copy of the original strategy and its backtest result before changing anything.
 - Read the whole old strategy and config first. Look names up in the references; do not invent renames. Label what you could not verify.
@@ -34,7 +33,7 @@ On the pinned image, in spot mode, the legacy fixture (`populate_buy_trend`, `po
 5. Check what the tool cannot see: variable names `buy`/`sell`, tag strings that equal an old name, `sell_reason` attribute reads, `order_types` keys `forcesell`/`forcebuy`/`emergencysell`.
 6. Backtest the MIGRATED strategy on the same `--timerange` with the same config and `--export trades`. Compare trade count, then pairs, open/close dates, rates, profit and exit reasons. Pure renaming should give identical trades. If they differ, find the cause before going on; the usual ones are a changed string compared in logic, a renamed variable that shadowed something, or a `custom_exit`/`custom_sell` behavior difference (docs: `custom_exit` is now called every iteration, independent of current profit and `exit_profit_only`).
 7. Clear the warnings: run the backtest again and confirm no `DEPRECATED` lines remain in the log. freqtrade can exit 0 on errors, so require a `BACKTESTING REPORT` table and no `ERROR`, `CRITICAL` or `Traceback` lines.
-8. Validation gate (below). Migration projects often carry old look-ahead habits (`shift(-1)`, whole-column statistics, `iloc` in `populate_*`); a clean backtest does not rule them out.
+8. Run the freqtrade-validation gate. Migration projects often carry old look-ahead habits (`shift(-1)`, whole-column statistics, `iloc` in `populate_*`); a clean backtest does not rule them out.
 9. Report: what was renamed, what was left alone, trade comparison result, validation results, anything unverified.
 
 ## Quick rename reference (docs)
@@ -85,41 +84,5 @@ freqtrade strategy-updater --strategy-list MyStrategy --strategy-path user_data/
 ```
 
 It rewrites the file in place (the original goes to `<userdir>/strategies_orig_updater/`, overwritten on a second run). Observed on the pinned release: it renames the methods, columns, settings and the `buy`/`sell` keys of `order_types`, `order_time_in_force`, `unfilledtimeout`, sets `INTERFACE_VERSION = 3`, and the converted fixture traded identically. It does NOT rename the `emergencysell`/`forcesell`/`forcebuy` keys, does NOT add `side` or `is_short` arguments, does NOT rename `trade.sell_reason`, and does not touch the config. It can break code: a local variable `sell` is renamed at assignment but not inside a subscript (NameError), and a string such as the tag `"buy"` silently becomes `"entry"`. It also reformats the whole file. Details and evidence: references/strategy-updater.md.
-
-## Validation gate
-
-Before reporting the migrated strategy as done:
-
-1. The strategy loads (`freqtrade list-strategies`), backtests without errors and with trades, and the migrated trades match the baseline (or every difference is explained and approved by the user).
-2. `lookahead-analysis` reports no bias (`has_bias` No, no biased entry/exit signals or indicators). Fix entries before exits. The only blanket exception is FreqAI `set_freqai_targets()` columns. Pairlist-dependent logic and limit orders with `custom_entry_price()`/`custom_exit_price()` can also give documented false positives; explain each to the user, never silently ignore.
-3. `recursive-analysis` shows near-zero variance (the project checks use at most 0.5% at the declared `startup_candle_count`); otherwise raise `startup_candle_count`, not the tolerance.
-4. No `DEPRECATED` lines remain in the backtest log.
-5. Only after 1 to 4, suggest a dry run. Live trading is the user's separate, explicit decision.
-
-```bash
-freqtrade backtesting --strategy MyStrategy --timerange 20260801-20261001 --export trades
-freqtrade lookahead-analysis --strategy MyStrategy --timerange 20260801-20261001
-freqtrade recursive-analysis --strategy MyStrategy --timerange 20260801-20261001
-```
-
-Details of these commands: freqtrade-validation.
-
-## Examples in this repo
-
-| File | Shows |
-|------|-------|
-| [tests/fixtures/strategies/LegacyV2.py](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/fixtures/strategies/LegacyV2.py) | Old interface: v2 method names, columns and settings (still loads in spot) |
-| [tests/strategies/MigratedV3.py](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/MigratedV3.py) | The same strategy migrated by hand (passes backtesting, lookahead and recursive checks) |
-| [tests/test_migration_fixtures.sh](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/test_migration_fixtures.sh) | Manual suite: legacy vs migrated vs updater trade equality, updater gaps, `buy_tag` crash |
-
-## References
-
-- references/v2-to-v3.md - full rename table with before/after code, config keys, FreqAI split, docs inconsistencies
-- references/deprecated.md - removed features and replacements (edge, hdf5, `ticker_interval`, protections in config, funding-rate timeframe 2025.12, funding-rate data format 2026.8 with the `funding_rate` column), what still works in the pinned release
-- references/strategy-updater.md - usage, what it converts, what it misses, hazards
-
-## Related skills
-
-freqtrade-strategy (current interface, signals, funding-rate candles, callbacks overview), freqtrade-callbacks (new callback signatures), freqtrade-config (config keys, pricing), freqtrade-backtesting (run and compare backtests), freqtrade-validation (lookahead and recursive gate), freqtrade-freqai (feature engineering split), freqtrade-hyperopt (parameter spaces).
 
 Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs
