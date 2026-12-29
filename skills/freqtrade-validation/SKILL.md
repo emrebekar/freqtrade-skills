@@ -1,13 +1,13 @@
 ---
 name: freqtrade-validation
-description: Use when you need to check a Freqtrade strategy for lookahead bias or recursive-indicator problems, decide whether a strategy may go to dry-run, or fix a failed lookahead-analysis or recursive-analysis. Covers lookahead-analysis (--minimum-trade-amount, --targeted-trade-amount, result columns, caveats), recursive-analysis (--startup-candle, reading variance tables, startup_candle_count), a fix catalog (shift(-1), whole-dataframe statistics, iloc in populate, resample, merge, MACD signal period 1), the FreqAI exception, and the gate before backtest or hyperopt results count.
+description: Use when you need to check a Freqtrade strategy for lookahead bias or recursive-indicator problems, decide whether a strategy may go to dry-run, or fix a failed lookahead-analysis or recursive-analysis. Covers --minimum-trade-amount, --targeted-trade-amount, --startup-candle, reading result and variance tables, startup_candle_count, fixes (shift(-1), whole-dataframe statistics, iloc in populate, resample, merge, MACD signal period 1), the FreqAI exception, and the gate before backtest or hyperopt results count.
 license: GPL-3.0
 ---
 
 # Freqtrade validation (safety gate)
 
 Every other freqtrade skill routes here. A strategy is not "done", and its backtest or hyperopt numbers do not count, until `lookahead-analysis` and `recursive-analysis` pass. Pinned Freqtrade release: 2026.11. Users trade real money: be strict, and never overstate what a pass proves.
-Sample outputs and trade counts in this skill and its references were observed on Binance sample data (2026-07..10), before the repo test data moved to OKX; rerun the commands on your data, expect different numbers.
+Sample outputs here and in the references come from older Binance data; expect different numbers.
 
 Rules:
 - Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass. Exception: FreqAI columns set in `set_freqai_targets()` can be reported as look-ahead false positives (docs: "not biased and can safely be ignored"). That is the only blanket exception. Pairlist-dependent logic and limit orders with `custom_entry_price()`/`custom_exit_price()` can also give documented false positives (see the interpretation table); each must be explained to the user, never silently ignored.
@@ -103,21 +103,11 @@ Observed: on `LookaheadBad` the command printed no result table at all ([tests/r
 
 Before reporting the strategy as done, show the user the actual outputs of:
 
-1. `lookahead-analysis`: `has_bias` No, no biased signals or indicators (the only blanket docs exception is FreqAI `set_freqai_targets()` columns; for FreqAI the repo also accepts FreqAI's own outputs, exact list in freqtrade-freqai, only when an `&` column is flagged and biased entry/exit signals are 0; pairlist-dependent logic and limit orders with `custom_*_price` can also give documented false positives, each explained, never silently ignored), enough trades verified.
+1. `lookahead-analysis`: `has_bias` No, no biased signals or indicators beyond the exceptions in the table above, enough trades verified.
 2. `recursive-analysis`: low variance for every indicator at the declared `startup_candle_count`. For FreqAI strategies recursive-analysis lists only model outputs and does not assess `%` features (the repo harness prints `NOT ASSESSED`); that is not a pass, see the freqtrade-freqai gate.
 3. A re-run of both after the last code change.
 4. The honest limits: only signals that fired were checked; helpers do not prove a strategy is clean.
 
 Only then suggest a dry run. Live trading is the user's separate, explicit decision.
-
-## References
-
-- references/lookahead.md - options, forced settings, columns, caveats, fixtures
-- references/recursive.md - options, startup candle logic, caveats
-- references/fix-catalog.md - each bias pattern with WRONG and RIGHT code
-
-## Related skills
-
-freqtrade-strategy (indicators, signals, startup candles), freqtrade-callbacks (callbacks read the dataframe, so they inherit its bias), freqtrade-backtesting (running and reading backtests), freqtrade-config (pairlists, order types), freqtrade-setup (download data).
 
 Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs

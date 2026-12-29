@@ -16,7 +16,7 @@ Lookahead bias: indicators or signals use data from candles that would not exist
 3. For each entry and each exit (up to the targeted amount) an additional backtest runs on a one-pair pairlist and the dataframes are compared column by column.
 4. A result table is printed (and saved with `--lookahead-analysis-exportfilename FILE.csv`).
 
-Forced settings (docs): `--cache none`; `--max-open-trades` at least the number of pairs; dry-run wallet 1 billion; stake amount 10000; protections off; `order_types` forced to market unless `--allow-limit-orders`. The log line `Forced max_open_trades to -1 (same amount as there are pairs)` confirms the first one (observed).
+Forced settings: SKILL.md. The log line `Forced max_open_trades to -1 (same amount as there are pairs)` confirms the forced `--max-open-trades` (observed).
 
 ## Options added on top of backtesting (pinned release's help)
 
@@ -31,16 +31,7 @@ Observed log with 248 trades: `Found 248 trades, calculating 20 trades.` A strat
 
 ## Result columns
 
-`filename`, `strategy`, `has_bias` (`No` good, `Yes` bad), `total_signals` (checked signals, default 20), `biased_entry_signals`, `biased_exit_signals`, `biased_indicators` (indicator columns from `populate_indicators`; observed to list `enter_long` / `exit_long` too when signals are affected). Biased exits can be false positives that come from biased entries: address entries first, then exits.
-
-Real output, trimmed (fixture `LookaheadBad`: `rsi = ta.RSI(...).shift(-1)`):
-
-```text
-┃        filename ┃     strategy ┃ has_bias ┃ total_signals ┃ biased_entry_signals ┃ biased_exit_signals ┃          biased_indicators ┃
-│ LookaheadBad.py │ LookaheadBad │      Yes │            20 │                    0 │                   0 │ rsi, enter_long, exit_long │
-```
-
-Note: `has_bias` was `Yes` although both signal counts were 0; the indicators column carried the finding. Repo rule ([`tests/check_results.py`](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/check_results.py)): biased if either signal count is above 0 or `has_bias` is `True` in the CSV.
+Columns, how to read them and a real output: SKILL.md. Signal counts can be 0 while `has_bias` is `Yes`; the indicators column then carries the finding. Repo rule ([`tests/check_results.py`](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/check_results.py)): biased if either signal count is above 0 or `has_bias` is `True` in the CSV.
 
 ## Salvaging a biased strategy
 
@@ -58,7 +49,3 @@ Docs: if you found a biased strategy online and want the same results without bi
 ## Repo evidence ([tests/test_lookahead_fixtures.sh](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/test_lookahead_fixtures.sh))
 
 Fixtures in [tests/fixtures/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/fixtures/strategies/) and the expected results: see the table in SKILL.md. The two false negatives (plain merge, MACD signal period 1) are documented as such: the check is a helper, not a proof. `LookaheadBad` must keep failing in [`tests/run_checks.sh`](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/run_checks.sh).
-
-## Docs inconsistency
-
-`docs/lookahead-analysis.md` prose names the flag `--lookahead-allow-limit-orders`; the pinned release's CLI help has `--allow-limit-orders`. The repo CLI checker accepts only the help spelling.

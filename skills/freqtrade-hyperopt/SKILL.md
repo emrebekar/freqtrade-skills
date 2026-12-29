@@ -1,19 +1,18 @@
 ---
 name: freqtrade-hyperopt
-description: Use when you need to tune a Freqtrade strategy's parameters with hyperopt, read or apply hyperopt results, write a custom hyperopt loss function, or judge whether optimized parameters are overfitted. Covers IntParameter, DecimalParameter, RealParameter, CategoricalParameter, BooleanParameter (space, optimize, load), spaces (buy, sell, roi, stoploss, trailing, protection, trades), built-in loss functions, freqtrade hyperopt options (--spaces, --epochs, --hyperopt-loss, --timerange, --min-trades, --analyze-per-epoch, --random-state), hyperopt-list, hyperopt-show, the params JSON file and its precedence over strategy and config, custom IHyperOptLoss, and out-of-sample overfitting checks.
+description: Use when you need to tune a Freqtrade strategy's parameters with hyperopt, read or apply hyperopt results, write a custom hyperopt loss function, or judge whether optimized parameters are overfitted. Covers IntParameter, DecimalParameter, RealParameter, CategoricalParameter, BooleanParameter, spaces (buy, sell, roi, stoploss, trailing, protection, trades), loss functions, --spaces, --epochs, --hyperopt-loss, --min-trades, --analyze-per-epoch, --random-state, hyperopt-list, hyperopt-show, params JSON precedence, IHyperOptLoss.
 license: GPL-3.0
 ---
 
 # Freqtrade hyperopt
 
 Hyperopt runs the backtester many times with different parameter values and keeps the combination that minimizes a loss function. Pinned Freqtrade release: 2026.11. It needs the same historical data as backtesting. Users trade real money: hyperopt is the step where overfitting happens, so say plainly what its output does and does not prove. The example `HyperoptExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) and the custom loss ([tests/hyperopt_losses/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/hyperopt_losses/)) were run on the repo's test data (BTC/USDT and ETH/USDT, 5m, 2026-08-01 to 2026-10-01). They are teaching examples, not profitable strategies; never present their numbers as a result.
-Sample outputs and trade counts in this skill and its references were observed on Binance sample data (2026-07..10), before the repo test data moved to OKX; rerun the commands on your data, expect different numbers.
+Sample outputs here and in the references come from older Binance data; expect different numbers.
 
 Rules:
-- Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass. Exception: FreqAI columns set in `set_freqai_targets()` can be reported as look-ahead false positives. That is the only blanket exception: pairlist-dependent logic and limit orders with `custom_entry_price()`/`custom_exit_price()` can also give documented false positives; explain each, never silently ignore. A pass does not prove the strategy is clean (see freqtrade-validation).
+- Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass (commands, limits and allowed false positives: freqtrade-validation). Keep `dry_run: true`; live trading is the user's separate, explicit decision.
 - Optimized parameters count only after the optimized strategy (the file plus the parameters actually loaded) passes freqtrade-validation. Validate the strategy before hyperopt too: hyperopt on a biased strategy optimizes the bias.
 - A best epoch is a candidate, not a result. Never present in-sample numbers as expected performance, and never report "hyperopt found a profitable strategy" from the optimization range alone.
-- Keep `dry_run: true`. Live trading is the user's separate, explicit decision.
 - Hyperopt results depend on the config: `stoploss`, `max_open_trades`, `trailing_stop` and ROI set in the config override what hyperopt wrote. Never apply or commit a params JSON file the user did not ask for.
 - Docs say hyperopt "will burn all your CPU cores"; run long jobs in `screen` or `tmux`, and tell the user the expected cost before starting 500+ epochs.
 
@@ -36,15 +35,13 @@ freqtrade hyperopt-list --best --no-details
 freqtrade hyperopt-show --best -n -1
 ```
 
-- `--hyperopt-loss NAME` (or `"hyperopt_loss"` in the config) is required: pick from `freqtrade list-hyperoptloss`.
+- `--hyperopt-loss NAME` (or `"hyperopt_loss"` in the config) is required: pick from `freqtrade list-hyperoptloss`. Built-in losses and default space ranges: references/spaces-loss.md. Writing your own: references/custom-loss.md.
 - `--spaces`: `buy sell enter exit roi stoploss trailing trades protection all default` or a custom space name. Default is `default` (everything except `trailing`, `trades`, `protection`).
 - `--timerange` limits the data. `-e` epochs (default 100). `--early-stop N` stops after N epochs without improvement. `-j` workers (`-1` all CPUs, `1` no parallelism). `--random-state` for reproducible runs.
 - `--min-trades N`: epochs with fewer trades are not accepted; if none qualify the run ends with "No good result found" and exit code 0 (observed).
 - `--analyze-per-epoch`: run `populate_indicators()` every epoch (less RAM, more CPU), needed when a parameter is used inside indicators.
 - `--disable-param-export`: do not write the params JSON file.
 - Results go to `<userdir>/hyperopt_results/*.fthypt`; `hyperopt-list` and `hyperopt-show` read the latest, or `--hyperopt-filename NAME`.
-
-In the freqtrade-skills repository (/tests): `tests/run_hyperopt.sh HyperoptExample` runs a 5-epoch smoke test on a temp copy under tests/out/hyperopt/ (never writes into [tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)), then `hyperopt-list` and `hyperopt-show`.
 
 ## Parameters at a glance
 
@@ -80,21 +77,7 @@ Before reporting optimized parameters as usable, show the user:
 
 1. The command, `--timerange`, loss, epochs, `--random-state`, `--min-trades`, and the chosen epoch's trade count.
 2. A backtest on a timerange hyperopt did not use, with trade count, next to the unoptimized defaults.
-3. `lookahead-analysis`: `has_bias` No on the optimized strategy (the only blanket exception is FreqAI `set_freqai_targets()` columns; pairlist-dependent logic and limit orders with `custom_*_price` can also give documented false positives, each explained, never silently ignored).
-4. `recursive-analysis`: low variance at the declared `startup_candle_count` (the repo checks use at most 0.5%; a repo choice, not a Freqtrade rule).
-5. The honest limits: the optimization range was fitted; few trades prove nothing; backtests assume perfect fills (freqtrade-backtesting).
-
-Only then suggest a dry run. Live trading is the user's separate, explicit decision.
-
-## References
-
-- references/parameters.md - parameter types and options, space assignment, `.range`, protections, tested code
-- references/spaces-loss.md - spaces, default ranges, built-in loss functions, command options, observed behavior
-- references/results-overfitting.md - reading results, params JSON, precedence, hyperopt-list/show, train/test split, gate
-- references/custom-loss.md - `IHyperOptLoss` signature (verbatim), arguments, tested custom loss
-
-## Related skills
-
-freqtrade-validation (the gate, lookahead and recursive checks), freqtrade-backtesting (read and compare backtests), freqtrade-strategy (signals, ROI, stoploss), freqtrade-config (config overrides, protections), freqtrade-setup (download data).
+3. The freqtrade-validation gate passed on the optimized strategy.
+4. The honest limits: the optimization range was fitted; few trades prove nothing; backtests assume perfect fills (freqtrade-backtesting).
 
 Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs
