@@ -57,5 +57,25 @@ case_ 2 env-dry-false    "$(bash_ 'FREQTRADE__DRY_RUN=false freqtrade backtestin
 case_ 2 py-dry-false     '{"tool_name":"Write","tool_input":{"file_path":"x.py","content":"cfg[\"dry_run\"] = False\n"}}'
 case_ 0 py-dry-compare   '{"tool_name":"Write","tool_input":{"file_path":"s.py","content":"if self.config[\"dry_run\"] == False:\n"}}'
 
+# PowerShell tool (Claude Code on Windows): same rules, PowerShell syntax.
+ps_() { printf '{"tool_name":"PowerShell","tool_input":{"command":"%s"}}' "$1"; }
+case_ 2 ps-trade         "$(ps_ 'freqtrade trade --config config.json')"
+case_ 2 ps-exe-path      "$(ps_ '& \"C:\\\\ft\\\\.venv\\\\Scripts\\\\freqtrade.exe\" trade')"
+case_ 2 ps-continued     "$(ps_ 'freqtrade `\r\n  trade --config c.json')"
+case_ 2 ps-start-process "$(ps_ 'Start-Process freqtrade -ArgumentList \"trade\",\"--config\",\"c.json\"')"
+case_ 2 ps-start-single  "$(ps_ "Start-Process -FilePath freqtrade.exe -ArgumentList 'trade --config c.json'")"
+case_ 2 ps-compose-up    "$(ps_ 'docker compose up -d')"
+case_ 2 ps-compose-run   "$(ps_ 'docker compose run --rm freqtrade trade')"
+case_ 2 ps-env-string    "$(ps_ '$env:FREQTRADE__DRY_RUN = \"false\"; freqtrade show-config')"
+case_ 2 ps-env-bool      "$(ps_ '$env:FREQTRADE__DRY_RUN=$false')"
+case_ 2 ps-json-prop     "$(ps_ '$c.dry_run = $false; $c | ConvertTo-Json | Set-Content c.json')"
+case_ 0 ps-backtest      "$(ps_ 'freqtrade backtesting --strategy X --export trades')"
+case_ 0 ps-start-backtest "$(ps_ 'Start-Process freqtrade -ArgumentList \"backtesting\",\"--export\",\"trades\"')"
+case_ 0 ps-dry-true      "$(ps_ '$c.dry_run = $true')"
+case_ 0 ps-dry-compare   "$(ps_ 'if ($c.dry_run -eq $false) { 1 }')"
+
+# The guard only runs for tools the matcher names.
+if grep -Eq '"matcher": "([A-Za-z]+\|)*PowerShell(\||")' hooks/hooks.json; then echo "ok matcher-powershell"; else echo "FAIL matcher-powershell"; fail=1; fi
+
 [ "$fail" = 0 ] && echo "test_hooks: PASS" || echo "test_hooks: FAIL"
 exit $fail
