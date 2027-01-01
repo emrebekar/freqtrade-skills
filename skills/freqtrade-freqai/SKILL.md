@@ -6,7 +6,7 @@ license: GPL-3.0
 
 # Freqtrade FreqAI
 
-FreqAI trains a model on your features to predict targets (labels) you define, retrains it on a sliding window, and hands the predictions back to the strategy as dataframe columns. Pinned Freqtrade release: 2026.11. Users trade real money and ML adds new ways to fool yourself: labels look into the future on purpose, a backtest hides retraining assumptions, and the usual look-ahead check cannot see most feature bugs. State plainly what a pass does not prove. The example `FreqaiExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) was run on the repo's test data; it is a teaching example, not a profitable strategy, never present its numbers as a result (it lost money in the test range).
+FreqAI trains a model on your features to predict targets (labels) you define, retrains it on a sliding window, and hands the predictions back to the strategy as dataframe columns. Pinned Freqtrade release: 2026.12. Users trade real money and ML adds new ways to fool yourself: labels look into the future on purpose, a backtest hides retraining assumptions, and the usual look-ahead check cannot see most feature bugs. State plainly what a pass does not prove. The example `FreqaiExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) was run on the repo's test data; it is a teaching example, not a profitable strategy, never present its numbers as a result (it lost money in the test range).
 Sample outputs here and in the references come from older Binance data; expect different numbers.
 
 Rules:
@@ -28,7 +28,7 @@ Rules:
 
 ## Setup
 
-FreqAI needs extra Python packages. Docker image tag with them (docs name the `:freqai` tag; `2026.11_freqai` was pulled and used in this repo's tests): `freqtradeorg/freqtrade:2026.11_freqai` (LightGBM, XGBoost, scikit-learn). For PyTorch use `freqtradeorg/freqtrade:2026.11_freqaitorch`, for reinforcement learning `freqtradeorg/freqtrade:2026.11_freqairl` (the docs name the floating `stable_freqaitorch`/`stable_freqairl` tags; pin the release form; neither was pulled or run here). Native install: answer yes to the FreqAI question in `setup.sh`, or `pip install -r requirements-freqai.txt`. In the `_freqai` image the PyTorch and RL models log "Could not import ... No module named 'torch'" (observed) and are absent from `list-freqaimodels`.
+FreqAI needs extra Python packages. Docker image tag with them (docs name the `:freqai` tag; `2026.12_freqai` was pulled and used in this repo's tests): `freqtradeorg/freqtrade:2026.12_freqai` (LightGBM, XGBoost, scikit-learn). For PyTorch use `freqtradeorg/freqtrade:2026.12_freqaitorch`, for reinforcement learning `freqtradeorg/freqtrade:2026.12_freqairl` (the docs name the floating `stable_freqaitorch`/`stable_freqairl` tags; pin the release form; neither was pulled or run here). Native install: answer yes to the FreqAI question in `setup.sh`, or `pip install -r requirements-freqai.txt`. In the `_freqai` image the PyTorch and RL models log "Could not import ... No module named 'torch'" (observed) and are absent from `list-freqaimodels`.
 
 ```bash
 freqtrade list-freqaimodels --one-column
@@ -98,4 +98,4 @@ Before reporting a FreqAI strategy as done, show the user:
 4. A manual review of every `feature_engineering_*()` line, `populate_entry_trend()`, `populate_exit_trend()` and any code after `self.freqai.start()` against the leakage checklist. Under `--freqai` an inline leak in signal code is caught only by the biased entry/exit signal counts, and the tools cannot see `%` features at all.
 5. An out-of-sample backtest with a fresh `identifier`, with trade counts, and the honest limits: backtest retraining is simulated, fills are idealized, live retraining behavior was not tested.
 
-Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs
+Built from Freqtrade docs 2026.12 (9680dfeb8fca21904fd65a2bbf36e793d4fde5f6). Source: https://github.com/freqtrade/freqtrade/tree/2026.12/docs

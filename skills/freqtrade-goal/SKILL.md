@@ -6,7 +6,7 @@ license: GPL-3.0
 
 # Freqtrade goal finder
 
-Turns one sentence into a validated candidate strategy, or into an honest "not reachable", using Freqtrade as the engine. Pinned Freqtrade release: 2026.11.
+Turns one sentence into a validated candidate strategy, or into an honest "not reachable", using Freqtrade as the engine. Pinned Freqtrade release: 2026.12.
 
 Rules (whole flow, on top of the freqtrade-workflow rules):
 - Never set `dry_run: false`, never start a bot (`freqtrade trade`, `docker compose up`), never write API keys. The flow ends at a report and a dry-run-ready project; going live is the user's decision.
@@ -102,4 +102,4 @@ Keep the chosen strategy and its params JSON in `strategies/`; delete the other 
 - limits: backtest assumptions (freqtrade-backtesting), no slippage model, past data;
 - next step: run it in dry-run for several weeks and compare with the holdout before any live decision. Show the command for the user to run; do not run it.
 
-Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs
+Built from Freqtrade docs 2026.12 (9680dfeb8fca21904fd65a2bbf36e793d4fde5f6). Source: https://github.com/freqtrade/freqtrade/tree/2026.12/docs

@@ -7,7 +7,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 MANIFEST="${MANIFEST:-tests/strategies.json}"
 PY="${PY:-scripts/dpy.sh}"
-# FT_TAG=<tag> retargets every manifest image (x:2026.11 and x:2026.11_freqai) to that release.
+# FT_TAG=<tag> retargets every manifest image (x:2026.12 and x:2026.12_freqai) to that release.
 FT_TAG="${FT_TAG:-}"
 
 rows="$("$PY" -c '

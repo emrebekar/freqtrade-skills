@@ -2,6 +2,7 @@ Source: docs/exchanges.md#exchange-configuration
 Source: docs/exchanges.md#binance
 Source: docs/exchanges.md#kraken
 Source: docs/exchanges.md#okx
+Source: docs/exchanges.md#myokx-okx-eea-futures
 Source: docs/exchanges.md#bybit
 Source: docs/exchanges.md#hyperliquid
 Source: docs/exchanges.md#all-exchanges
@@ -39,6 +40,8 @@ Only what the docs state. Freqtrade is built on ccxt; the dev team tested only s
 - Needs `password` (the API key passphrase) besides key and secret.
 - Registered on my.okx.com (OKX EAA)? Use exchange name `myokx`; otherwise "OKX Error 50119: API key doesn't exist".
 - Only 100 candles per API call, so backtesting data is limited. Futures: position mode Buy/Sell recommended, never change mode mid-trading; MARK candles only for about 3 months, so older futures backtests have inexact funding fees.
+
+MyOKX (EEA) futures are "X-Perps": linear futures with 5 year expiry (e.g. `BTC/USD:USD-310404`) that pay funding like perpetuals. Use `"trading_mode": "futures"`, `"margin_mode": "isolated"`, `"stake_currency": "USD"`. The balance currency is the account's USD-M settlement currency (e.g. USDC); in dry-run it defaults to `USDC`, change with `"proxy_coin": "USDG"`. A numeric `dry_run_wallet` goes to the proxy coin; in dictionary form key it by the proxy coin (`{"USDC": 1000}`), a `USD` key leaves the bot unable to open trades. The account must be in "Futures mode" (single-currency margin) with OKX's appropriateness assessment completed (freqtrade checks the mode on startup, does not change it), and the API key needs the trade - expiry permission. Pair names contain the expiry, so whitelist with regex, e.g. `"BTC/USD:.*"`. X-Perps are cash-settled at expiry outside freqtrade: expiry is reported as delisting time within 14 days (so `DelistFilter` can drop the pair), but open trades are not exited automatically; exit in the strategy, e.g. in `custom_exit` return a reason when `self.dp.check_delisting(pair) is not None` in live/dry-run.
 
 ## Kraken
 
