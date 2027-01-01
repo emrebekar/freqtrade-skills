@@ -3,6 +3,6 @@ name: pinned
 description: pinned
 ---
 
-Tested on 2026.11.
+Tested on 2026.12.
 
-Use freqtradeorg/freqtrade:2026.11 here.
+Use freqtradeorg/freqtrade:2026.12 here.
