@@ -6,7 +6,7 @@ license: GPL-3.0
 
 # Freqtrade hyperopt
 
-Hyperopt runs the backtester many times with different parameter values and keeps the combination that minimizes a loss function. Pinned Freqtrade release: 2026.11. It needs the same historical data as backtesting. Users trade real money: hyperopt is the step where overfitting happens, so say plainly what its output does and does not prove. The example `HyperoptExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) and the custom loss ([tests/hyperopt_losses/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/hyperopt_losses/)) were run on the repo's test data (BTC/USDT and ETH/USDT, 5m, 2026-08-01 to 2026-10-01). They are teaching examples, not profitable strategies; never present their numbers as a result.
+Hyperopt runs the backtester many times with different parameter values and keeps the combination that minimizes a loss function. Pinned Freqtrade release: 2026.12. It needs the same historical data as backtesting. Users trade real money: hyperopt is the step where overfitting happens, so say plainly what its output does and does not prove. The example `HyperoptExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) and the custom loss ([tests/hyperopt_losses/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/hyperopt_losses/)) were run on the repo's test data (BTC/USDT and ETH/USDT, 5m, 2026-08-01 to 2026-10-01). They are teaching examples, not profitable strategies; never present their numbers as a result.
 Sample outputs here and in the references come from older Binance data; expect different numbers.
 
 Rules:
@@ -80,4 +80,4 @@ Before reporting optimized parameters as usable, show the user:
 3. The freqtrade-validation gate passed on the optimized strategy.
 4. The honest limits: the optimization range was fitted; few trades prove nothing; backtests assume perfect fills (freqtrade-backtesting).
 
-Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs
+Built from Freqtrade docs 2026.12 (9680dfeb8fca21904fd65a2bbf36e793d4fde5f6). Source: https://github.com/freqtrade/freqtrade/tree/2026.12/docs

@@ -6,7 +6,7 @@ license: GPL-3.0
 
 # Freqtrade configuration
 
-How to configure the bot (`config.json`) correctly and safely. Pinned Freqtrade release: 2026.11. All keys here come from the Freqtrade configuration docs; look keys up in references/config-keys.md rather than guessing names.
+How to configure the bot (`config.json`) correctly and safely. Pinned Freqtrade release: 2026.12. All keys here come from the Freqtrade configuration docs; look keys up in references/config-keys.md rather than guessing names.
 
 Rules:
 - Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass (commands, limits and allowed false positives: freqtrade-validation). Keep `dry_run: true`; live trading is the user's separate, explicit decision.
@@ -124,4 +124,4 @@ Binance (BNB blacklist, binance vs binanceus, futures modes), Bybit, OKX (`passw
 4. For a pairlist change run `freqtrade test-pairlist`; for pricing/protection changes backtest with `--enable-protections` where relevant.
 5. Switching to live is a separate, explicit decision by the user: `dry_run: false`, a fresh `db_url`, keys via private config or env vars, small stake.
 
-Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs
+Built from Freqtrade docs 2026.12 (9680dfeb8fca21904fd65a2bbf36e793d4fde5f6). Source: https://github.com/freqtrade/freqtrade/tree/2026.12/docs

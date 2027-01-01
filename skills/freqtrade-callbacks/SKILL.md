@@ -6,7 +6,7 @@ license: GPL-3.0
 
 # Freqtrade strategy callbacks
 
-Callbacks are strategy methods the bot calls "whenever needed" (during a trade, or when entering or exiting), unlike `populate_*` which are vectorized. Pinned Freqtrade release: 2026.11. The example classes `CallbacksExample` and `PositionAdjustExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) were run through backtesting, `lookahead-analysis` and `recursive-analysis` on test data, and the backtest exports were inspected to confirm each callback fired (see "What the tests showed"). They are teaching examples, not profitable strategies; never present them as such.
+Callbacks are strategy methods the bot calls "whenever needed" (during a trade, or when entering or exiting), unlike `populate_*` which are vectorized. Pinned Freqtrade release: 2026.12. The example classes `CallbacksExample` and `PositionAdjustExample` ([tests/strategies/](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/)) were run through backtesting, `lookahead-analysis` and `recursive-analysis` on test data, and the backtest exports were inspected to confirm each callback fired (see "What the tests showed"). They are teaching examples, not profitable strategies; never present them as such.
 Sample outputs here and in the references come from older Binance data; expect different numbers.
 
 Rules:
@@ -113,4 +113,4 @@ Backtest of 2026-08-01 to 2026-10-01, BTC/USDT and ETH/USDT, 5m, from the export
 - `confirm_trade_entry`: returned False 27 times (logged); the backtest summary line "Rejected Entry signals" still showed 0, so do not count confirm rejections from that line.
 - `bot_start` and `bot_loop_start` logged. `adjust_trade_position`: 24 of 95 trades had two entry orders (tag `dca_1`) and 20 had a partial exit (tag `half_profit`).
 
-Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs
+Built from Freqtrade docs 2026.12 (9680dfeb8fca21904fd65a2bbf36e793d4fde5f6). Source: https://github.com/freqtrade/freqtrade/tree/2026.12/docs

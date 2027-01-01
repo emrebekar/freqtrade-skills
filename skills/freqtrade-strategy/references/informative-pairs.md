@@ -1,5 +1,6 @@
 Source: docs/strategy-customization.md#informative-pairs
 Source: docs/strategy-customization.md#informative-pairs-decorator-informative
+Source: docs/strategy-customization.md#informative-data-from-other-exchanges
 Source: docs/strategy-customization.md#merge_informative_pair
 Source: docs/strategy-customization.md#complete-dataprovider-sample
 
@@ -49,7 +50,7 @@ Source file: InformativeExample.
 The decorated method's columns get the suffix `_1h` in the main dataframe: `rsi` becomes `rsi_1h`. Use it in `populate_entry_trend` as `dataframe["rsi_1h"]`. The full file is [tests/strategies/InformativeExample.py](https://github.com/emrebekar/freqtrade-skills/tree/main/tests/strategies/InformativeExample.py).
 
 Decorator facts from the docs:
-- Signature: `informative(timeframe, asset="", fmt=None, *, candle_type=None, ffill=True, cache=True)`.
+- Signature: `informative(timeframe, asset="", fmt=None, *, candle_type=None, ffill=True, cache=True, exchange=None)`.
 - `asset` selects another pair, e.g. `@informative("1h", "BTC/{stake}")` gives `btc_usdt_rsi_1h` when the stake currency is USDT (use the `{stake}` placeholder instead of hard-coding it). Without `asset` the current pair is used and columns are `{column}_{timeframe}`.
 - `fmt` customizes column names, e.g. `fmt="{base}_{column}_{timeframe}"`.
 - Decorators can be stacked on one method (`@informative("30m")` and `@informative("1h")` give `rsi_30m`, `rsi_1h`).
@@ -59,6 +60,7 @@ Decorator facts from the docs:
 - The column name `date_merge` is reserved while informative decorators are merged.
 - With hyperopt use the parameter's `.range` instead of `.value` inside informative methods.
 - `candle_type` selects other candle types, e.g. `@informative("1h", candle_type="funding_rate")`.
+- `exchange` loads candles from another exchange, e.g. `@informative("1h", "BTC/USD", exchange="coinbase", candle_type="spot")` gives `coinbase_btc_usd_close_1h`. The column format gets an `{exchange}_` prefix (custom `fmt` can use `{exchange}`). Data from other exchanges is read-only. The pair must exist on that exchange under that name, and its candles may close slightly later than the trading exchange's, so the newest informative candle can be missing at the start of a new candle. Informative exchanges use the bot's trading mode unless config `informative_exchanges` overrides it per exchange name (`trading_mode`, `ccxt_config`, `ccxt_async_config`, `ccxt_sync_config`, `enable_ws`, `markets_refresh_interval`). For backtesting, download that exchange's data first, e.g. `freqtrade download-data --exchange coinbase --trading-mode spot --pairs BTC/USD --timeframes 1h`; it is read from `user_data/data/coinbase`.
 
 ## Pattern 2: DataProvider and `merge_informative_pair` (tested)
 

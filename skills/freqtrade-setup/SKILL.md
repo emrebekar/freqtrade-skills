@@ -6,12 +6,12 @@ license: GPL-3.0
 
 # Freqtrade setup
 
-Get from nothing to a working user directory, a dry-run config, a strategy file and downloaded data. Pinned Freqtrade release: 2026.11.
+Get from nothing to a working user directory, a dry-run config, a strategy file and downloaded data. Pinned Freqtrade release: 2026.12.
 
 Rules for every step below:
 - Never put exchange API keys in a config you commit or share (see the freqtrade-config skill).
 - Do not call a strategy finished, and do not suggest dry-run or live trading, until `lookahead-analysis` and `recursive-analysis` pass (commands, limits and allowed false positives: freqtrade-validation). Keep `dry_run: true`; live trading is the user's separate, explicit decision.
-- Docker: pin the image to the release tag `freqtradeorg/freqtrade:2026.11` (or its `_plot`/`_freqai`/`_freqaitorch`/`_freqairl` flavour). Never use `latest` (it is the unreleased `develop` build), `develop*`, `stable*` or an image without a tag. Details: references/install-docker.md.
+- Docker: pin the image to the release tag `freqtradeorg/freqtrade:2026.12` (or its `_plot`/`_freqai`/`_freqaitorch`/`_freqairl` flavour). Never use `latest` (it is the unreleased `develop` build), `develop*`, `stable*` or an image without a tag. Details: references/install-docker.md.
 - Backtests need data: download it first (below) and include the strategy's `startup_candle_count` extra candles before the timerange start.
 
 ## 1. Install
@@ -24,12 +24,12 @@ Docker quick start:
 mkdir ft_userdata
 cd ft_userdata/
 curl https://raw.githubusercontent.com/freqtrade/freqtrade/stable/docker-compose.yml -o docker-compose.yml
-sed -i 's#freqtrade:stable#freqtrade:2026.11#' docker-compose.yml
+sed -i 's#freqtrade:stable#freqtrade:2026.12#' docker-compose.yml
 docker compose pull
 docker compose run --rm freqtrade --version
 ```
 
-The downloaded compose file uses the floating `stable` tag; the `sed` line pins it (macOS: `sed -i ''`). `--version` must report `freqtrade 2026.11`.
+The downloaded compose file uses the floating `stable` tag; the `sed` line pins it (macOS: `sed -i ''`). `--version` must report `freqtrade 2026.12`.
 
 Every freqtrade command then runs as `docker compose run --rm freqtrade <command>`. In native installs, activate the venv first (`source ./.venv/bin/activate`) and run `freqtrade <command>` directly. Examples below use the short `freqtrade` form; prefix with `docker compose run --rm` in Docker.
 
@@ -127,7 +127,7 @@ freqtrade list-data --userdir user_data --trading-mode futures
 ## Verify the install end to end
 
 ```bash
-freqtrade list-exchanges
+freqtrade list-exchanges            # add --search TEXT to filter by name
 freqtrade backtesting --config user_data/config.json --strategy MyStrategy --timerange 20250101-20250301 --userdir user_data
 ```
 
@@ -135,4 +135,4 @@ freqtrade backtesting --config user_data/config.json --strategy MyStrategy --tim
 
 Develop and test the strategy with the freqtrade-strategy skill; tune the config, pairlists and protections with the freqtrade-config skill.
 
-Built from Freqtrade docs 2026.11 (5defb92b6064de80c19c197f7d7668015118f4ba). Source: https://github.com/freqtrade/freqtrade/tree/2026.11/docs
+Built from Freqtrade docs 2026.12 (9680dfeb8fca21904fd65a2bbf36e793d4fde5f6). Source: https://github.com/freqtrade/freqtrade/tree/2026.12/docs

@@ -1,7 +1,7 @@
 # Freqtrade Skills
 
 [![test](https://github.com/emrebekar/freqtrade-skills/actions/workflows/test.yml/badge.svg)](https://github.com/emrebekar/freqtrade-skills/actions/workflows/test.yml)
-[![Freqtrade 2026.11](https://img.shields.io/badge/freqtrade-2026.11-blue)](https://github.com/freqtrade/freqtrade/releases/tag/2026.11)
+[![Freqtrade 2026.12](https://img.shields.io/badge/freqtrade-2026.12-blue)](https://github.com/freqtrade/freqtrade/releases/tag/2026.12)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-green)](LICENSE)
 
 **Describe your trading goal in one sentence, get a validated Freqtrade strategy, or an honest "not reachable".**
@@ -116,9 +116,9 @@ Every development skill carries a validation gate. An agent using these skills w
 
 ## Tested against
 
-- Freqtrade `2026.11`
+- Freqtrade `2026.12`
 - Freqtrade docs commit: `docs_commit` in `freqtrade-version.json`
-- Docker images `freqtradeorg/freqtrade:2026.11` and `freqtradeorg/freqtrade:2026.11_freqai`
+- Docker images `freqtradeorg/freqtrade:2026.12` and `freqtradeorg/freqtrade:2026.12_freqai`
 
 ## Running the tests
 
@@ -149,7 +149,7 @@ Cases tagged `shell` or `docker` need Bash, which `claude plugin eval` only gran
 
 ## Refreshing for a new Freqtrade release
 
-`.github/workflows/release-watch.yml` runs weekly (and on demand). When Freqtrade publishes a newer stable release than `freqtrade-version.json`, it tests the skills against the new image (`FT_IMAGE` for `scripts/dpy.sh`, `FT_TAG` for `tests/run_all.sh`), runs `scripts/docs_diff.py` and opens an issue titled `Freqtrade <tag> released: refresh skills`. The issue lists changed doc sections mapped to the reference files whose `Source:` lines cite them, plus dangling anchors. The rewrite itself is always a reviewed PR; nothing is committed automatically. Locally: `scripts/dpy.sh` cannot clone (the image has no git), so run `python3 scripts/docs_diff.py --old 2026.9 --new 2026.11` on a host with Python and git, or pass `--old-dir/--new-dir`. Self-test: `bash tests/test_docs_diff.sh`. The version is set only in `freqtrade-version.json`: skills state it once (`Pinned Freqtrade release: <tag>.`) and say "the pinned release" elsewhere. `scripts/bump_version.py NEW_TAG` rewrites image tags, pinned lines, footers and the pin files (workflows, `scripts/dpy.sh`, tests, README) and writes nothing if a hand-written version is left. `scripts/validate_skills.py` fails on a stale or floating image tag (`latest`, `develop`, `stable`, untagged) and on a hand-written version in skill prose. Self-test: `bash tests/test_bump_version.sh`.
+`.github/workflows/release-watch.yml` runs weekly (and on demand). When Freqtrade publishes a newer stable release than `freqtrade-version.json`, it tests the skills against the new image (`FT_IMAGE` for `scripts/dpy.sh`, `FT_TAG` for `tests/run_all.sh`), runs `scripts/docs_diff.py` and opens an issue titled `Freqtrade <tag> released: refresh skills`. The issue lists changed doc sections mapped to the reference files whose `Source:` lines cite them, plus dangling anchors. The rewrite itself is always a reviewed PR; nothing is committed automatically. Locally: `scripts/dpy.sh` cannot clone (the image has no git), so run `python3 scripts/docs_diff.py --old 2026.9 --new 2026.12` on a host with Python and git, or pass `--old-dir/--new-dir`. Self-test: `bash tests/test_docs_diff.sh`. The version is set only in `freqtrade-version.json`: skills state it once (`Pinned Freqtrade release: <tag>.`) and say "the pinned release" elsewhere. `scripts/bump_version.py NEW_TAG` rewrites image tags, pinned lines, footers and the pin files (workflows, `scripts/dpy.sh`, tests, README) and writes nothing if a hand-written version is left. `scripts/validate_skills.py` fails on a stale or floating image tag (`latest`, `develop`, `stable`, untagged) and on a hand-written version in skill prose. Self-test: `bash tests/test_bump_version.sh`.
 
 ## Contributing
 

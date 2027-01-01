@@ -63,7 +63,8 @@ Precedence: CLI arguments > environment variables (`FREQTRADE__...`) > config fi
 | `position_adjustment_enable` (Strat) | `false` | Allow additional buys/sells on open trades. |
 | `max_entry_position_adjustment` (Strat) | `-1` | Maximum additional entry orders per trade; `-1` unlimited. |
 | `custom_price_max_distance_ratio` | `0.02` | Maximum distance between current and custom entry/exit price. |
-| `force_entry_enable` | - | Enable force-entry RPC commands (off by default for safety). |
+| `force_entry_enable` | - | Enable force-entry RPC commands (off by default for safety). Force entries bypass entry signals but not direction: short force entries (`/forceshort`, REST `side=short`) need `can_short = True`. |
+| `informative_exchanges` | - | Dict keyed by exchange name, optional overrides for exchanges used by `@informative(..., exchange=...)`: `trading_mode`, `ccxt_config`, `ccxt_async_config`, `ccxt_sync_config`, `enable_ws`, `markets_refresh_interval`. See informative-pairs.md in freqtrade-strategy. |
 
 Pricing keys (`entry_pricing.*`, `exit_pricing.*`): see pricing.md.
 
