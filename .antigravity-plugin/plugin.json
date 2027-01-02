@@ -1,0 +1,15 @@
+{
+  "name": "freqtrade-skills",
+  "version": "0.6.0",
+  "description": "Agent Skills for developing Freqtrade strategies: one sentence to a validated strategy, with /ft-* commands and a safety hook that blocks starting a bot.",
+  "author": {
+    "name": "emrebekar"
+  },
+  "homepage": "https://github.com/emrebekar/freqtrade-skills",
+  "repository": "https://github.com/emrebekar/freqtrade-skills",
+  "license": "GPL-3.0",
+  "displayName": "Freqtrade Skills",
+  "skills": [
+    "./antigravity"
+  ]
+}
