@@ -25,7 +25,7 @@ All commands are run from the directory containing `docker-compose.yml`. The con
 
 ## Pin the image to a release tag
 
-Always use the release these skills were tested on: `freqtradeorg/freqtrade:2026.12`, or a flavour of it (`2026.12_plot`, `2026.12_freqai`, `2026.12_freqaitorch`, `2026.12_freqairl`, `2026.12_pi`). Release tags match the GitHub releases (`gh release list -R freqtrade/freqtrade`).
+Always use the release these skills were tested on: `freqtradeorg/freqtrade:2026.12`, or a flavour of it (`2026.12_plot`, `2026.12_freqai`, `2026.12_freqaitorch`, `2026.12_freqairl`). Release tags match the GitHub releases (`gh release list -R freqtrade/freqtrade`).
 
 Never use these tags:
 - `latest`: on Docker Hub it is the same image as `develop`, an unreleased build (observed 2026-11-25: identical digests). An image name without a tag pulls `latest`.

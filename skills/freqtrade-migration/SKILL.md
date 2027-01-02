@@ -56,6 +56,7 @@ On the pinned image, in spot mode, the legacy fixture (`populate_buy_trend`, `po
 | `ignore_buying_expired_candle_after` | root level of the config |
 | webhook `webhookbuy` ... `webhooksellcancel`; Telegram `buy`, `sell` ... | `entry`, `entry_fill`, `entry_cancel`, `exit`, `exit_fill`, `exit_cancel` |
 | `ticker_interval` | `timeframe` |
+| config section `api_server` without `jwt_secret_key`, or `freqai` without `identifier` | add the key: both are required now, even when the section is disabled (the user sets the secret) |
 | `populate_any_indicators` | `feature_engineering_*()` and `set_freqai_targets()` (freqtrade-freqai) |
 
 Hyperopt `space="buy"` and `space="sell"` are unchanged (the updater leaves them alone; see freqtrade-hyperopt). The full table with before/after code and docs inconsistencies: references/v2-to-v3.md.
