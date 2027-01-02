@@ -1,0 +1,16 @@
+{
+  "freqtrade-skills": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command|write_to_file|write_file|replace_file_content|edit_file|multi_replace_file_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"./hooks/guard.sh\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}

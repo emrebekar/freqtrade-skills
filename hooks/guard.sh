@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# PreToolUse guard for the freqtrade-skills plugin (Claude Code and Antigravity).
+# Pre-tool guard for the freqtrade-skills plugin (Claude Code, Codex, Copilot, Cursor, Gemini CLI, OpenCode, Antigravity).
 # Reads the hook JSON on stdin and denies starting a Freqtrade bot or turning dry-run off.
-# Claude Code: exit 2 denies, exit 0 allows. Antigravity (payload has "toolCall"): always
+# Exit 2 denies, exit 0 allows. Antigravity is the exception (payload has "toolCall"): always
 # exit 0 with a JSON decision on stdout, because it ignores a hook that exits non-zero.
 # Greps the raw JSON on purpose: no jq, Python or Node needed, so quotes arrive escaped (\") and newlines/tabs as \n / \t.
 # Antigravity may send & < > as JSON unicode escapes.
@@ -19,8 +19,14 @@ deny() {
 # Only these string values count; cwd, transcript_path, description and the text
 # an edit replaces (old_string, Target) are ignored.
 field() { printf '%s' "$input" | grep -oE "\"$1\"[[:space:]]*:[[:space:]]*\"([^\"\\\\]|\\\\.)*\""; }
-cmd="$(field command)$(field CommandLine)"
-written="$cmd$(field content)$(field new_string)$(field Content)$(field Replacement)"
+# A patch (Codex sends it as "command", OpenCode as "patchText") is file text: only its added lines count.
+patch="$(printf '%s' "$input" | grep -oE '"[A-Za-z_]+"[[:space:]]*:[[:space:]]*"\*\*\* Begin Patch([^"\\]|\\.)*"')"
+added=""
+[ -n "$patch" ] && added="$(printf '%s' "$patch" | grep -oE '\\n\+([^\\]|\\[^n])*')"
+cmd="$(field '(command|CommandLine)' | grep -vF '"*** Begin Patch')"
+written="$cmd$added"
+# content/new_string: Claude Code, Gemini. file_text/new_str: Copilot. newString: OpenCode. Content/Replacement: Antigravity.
+written="$written$(field '(contents?|new_string|file_text|new_str|newString|Content|Replacement)')"
 
 # Separator inside a JSON string: whitespace, escaped \n / \r / \t, or a line-continuation backslash (backtick in PowerShell).
 sep='([[:space:]]|\\[nrt\\]|`)+'

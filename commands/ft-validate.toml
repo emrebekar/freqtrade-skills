@@ -1,0 +1,2 @@
+description = "Run the Freqtrade lookahead-analysis and recursive-analysis gate on a strategy, propose fixes, report"
+prompt = "Use the freqtrade-workflow skill, flow: validate. Arguments: {{args}}"

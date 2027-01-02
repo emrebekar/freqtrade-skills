@@ -12,14 +12,14 @@
 
 The goal finder checks the goal is realistic, sets up a dry-run project, downloads two years of data, tunes six tested strategy templates on the first 70%, runs the lookahead/recursive gate and robustness checks on each, and judges the finalists once on the last 30% they never saw. It never starts a bot or turns dry-run off. Not affiliated with the Freqtrade project.
 
-Works in Claude Code, Google Antigravity, OpenAI Codex CLI, Cursor, Gemini CLI and GitHub Copilot. Quick install for Claude Code:
+Works in Claude Code, Google Antigravity, OpenAI Codex CLI, GitHub Copilot CLI, Gemini CLI, OpenCode and Cursor. Quick install for Claude Code:
 
 ```text
 /plugin marketplace add emrebekar/freqtrade-skills
 /plugin install freqtrade-skills@freqtrade-skills
 ```
 
-Antigravity: `agy plugin install https://github.com/emrebekar/freqtrade-skills`. Any other agent: `npx skills add emrebekar/freqtrade-skills` (more routes under [Install](#install)).
+Every other agent: see [Install](#install).
 
 ### Example: a real run
 
@@ -62,9 +62,9 @@ Agent Skills (the open `SKILL.md` format) that help an AI coding agent develop [
 | `freqtrade-workflow` | run a whole flow in one go: new strategy, migrate, quick backtest, validate or robust, with the gate built in |
 | `freqtrade-goal` | state a goal in plain words and let the agent find, validate and holdout-test a strategy for it |
 
-## Commands and agents (Claude Code and Antigravity)
+## Commands and agents
 
-The `freqtrade-workflow` skill runs whole flows; in Claude Code and Antigravity these commands start them:
+The `freqtrade-workflow` skill runs whole flows; these commands start them (which agents have them: [Install](#install)):
 
 | Command | What it does |
 |---------|--------------|
@@ -77,44 +77,30 @@ The `freqtrade-workflow` skill runs whole flows; in Claude Code and Antigravity 
 
 Two agents support them: `freqtrade-runner` runs long freqtrade commands and returns only the summary, so the conversation stays small; `strategy-reviewer` reads a strategy for lookahead patterns before the gate runs. No flow sets `dry_run: false` or starts a bot. In other agents, ask for the flow by name ("use freqtrade-workflow, backtest flow") and the skill does the same without the shortcuts.
 
-A safety hook backs that promise in Claude Code (Bash and PowerShell tools) and in Antigravity when installed with `agy plugin install`: it blocks `freqtrade trade` (dry-run included), `docker compose up`, `docker compose run ... trade`, and any write or command that sets `"dry_run": false`. Backtests, analysis and data commands are not affected. Start a bot yourself when you decide to. The hook needs `bash` on the PATH (on Windows: Git for Windows); Antigravity lets a command through when a hook cannot run. Agents that only get the skill folders have no hook, only the written rules.
+A safety hook backs that promise wherever the plugin is installed (see the table under [Install](#install)): it blocks `freqtrade trade` (dry-run included), `docker compose up`, `docker compose run ... trade`, and any write or command that sets `"dry_run": false`. Backtests, analysis and data commands are not affected. Start a bot yourself when you decide to. It matches command text, so a script file that starts the bot is not detected.
+
+The hook needs `bash` on the PATH (on Windows: Git for Windows). Without it, some agents let commands through unchecked (Antigravity, Gemini CLI) and others refuse them (OpenCode, Copilot CLI).
 
 ## Install
 
-Every skill is a folder under `skills/`. Install the eleven folders by one of the routes below.
+Install the plugin where your agent supports it: a copy of the skill folders has no hook, only the written rules.
 
-**Claude Code** (plugin marketplace):
+| Agent | Install | Skills | `/ft-*` | Agents | Safety hook |
+|---|---|---|---|---|---|
+| Claude Code | `/plugin marketplace add emrebekar/freqtrade-skills`, then `/plugin install freqtrade-skills@freqtrade-skills` | yes | yes | yes | yes |
+| Google Antigravity | `agy plugin install https://github.com/emrebekar/freqtrade-skills` | yes | yes | yes | yes |
+| OpenAI Codex CLI | `codex plugin marketplace add emrebekar/freqtrade-skills`, then `codex plugin add freqtrade-skills@freqtrade-skills` | yes | no | no | after you trust it in `/hooks` |
+| GitHub Copilot CLI | `copilot plugin marketplace add emrebekar/freqtrade-skills`, then `copilot plugin install freqtrade-skills@freqtrade-skills` | yes | yes | yes | yes |
+| Gemini CLI | `gemini extensions install https://github.com/emrebekar/freqtrade-skills` | yes | yes | no | yes |
+| OpenCode (1.x) | add `"plugin": ["freqtrade-skills@git+https://github.com/emrebekar/freqtrade-skills.git"]` to `opencode.json` | yes | yes | no | yes |
+| Cursor | plugin manifest included but not tested; or the skills route below | yes | untested | untested | untested |
+| Any other agent | `npx skills add emrebekar/freqtrade-skills` (needs Node.js; `-g` for global, `-a <agent>` to pick the agent) | yes | no | no | no |
 
-```text
-/plugin marketplace add emrebekar/freqtrade-skills
-/plugin install freqtrade-skills@freqtrade-skills
-```
+Codex skips a plugin's hook until you review and trust it: run `/hooks` after installing and after an update that changes the hook. Gemini CLI prints warnings about the two agents and the `PreToolUse` event when it loads the extension; they are meant for other agents and can be ignored.
 
-Or copy `skills/*` into `~/.claude/skills/` (all projects) or `.claude/skills/` (one repository).
+Without the commands, ask for the flow by name: "use freqtrade-workflow, backtest flow".
 
-**Google Antigravity** (plugin: skills, `/ft-*` commands, agents and the safety hook):
-
-```text
-agy plugin install https://github.com/emrebekar/freqtrade-skills
-```
-
-Skills only, without commands, agents and hook: `npx skills add emrebekar/freqtrade-skills -g -a antigravity`.
-
-**OpenAI Codex CLI:** copy `skills/*` into `~/.agents/skills/` (user) or `<repo>/.agents/skills/` (project).
-
-**Cursor:** copy `skills/*` into `~/.cursor/skills/` or `~/.agents/skills/` (user), or `<repo>/.cursor/skills/` or `<repo>/.agents/skills/` (project).
-
-**Gemini CLI:** copy `skills/*` into `~/.gemini/skills/` or `~/.agents/skills/` (user), or `<repo>/.gemini/skills/` or `<repo>/.agents/skills/` (workspace).
-
-**GitHub Copilot** (CLI, cloud agent, VS Code agent mode and others, depending on version): copy `skills/*` into `~/.copilot/skills/` or `~/.agents/skills/` (personal), or `<repo>/.github/skills/`, `<repo>/.claude/skills/` or `<repo>/.agents/skills/` (project).
-
-**Any other agent** (cross-agent installer, needs Node.js):
-
-```text
-npx skills add emrebekar/freqtrade-skills
-```
-
-Add `-g` for a global install and `-a <agent>` to pick the target agent.
+**By hand:** copy `skills/*` into `~/.agents/skills/` (all projects) or `<repo>/.agents/skills/` (one repository); Claude Code reads `.claude/skills/` instead.
 
 **No native skill support:** point your agent at `AGENTS.md`.
 

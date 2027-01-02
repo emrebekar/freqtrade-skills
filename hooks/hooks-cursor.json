@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "matcher": "Shell|Write",
+        "command": "bash ./hooks/guard.sh",
+        "failClosed": true
+      }
+    ]
+  }
+}
