@@ -29,6 +29,7 @@ Definitions below are the docs' (pinned release). Comments marked "note" are thi
 - `Total/Daily Avg Trades`: total trades / trades per day.
 - `Starting balance`, `Final balance`, `Absolute profit`, `Total profit %`, `CAGR %`.
 - `Sharpe`, `Sortino`, `Calmar (closed trades)`: annualized, closed trades only.
+- Comparing with a result from an older Freqtrade release: re-run the old strategy on the pinned release first. The release notes say results may differ: Calmar was overstated before, exits on the entry candle and the liquidation price are calculated differently, entries respect the exchange's minimum cost after rounding, and weekly breakdowns start on Monday.
 - `SQN`: System Quality Number (Van Tharp).
 - `Mean profit p-value`: two-sided p-value of a one-sample t-test against zero mean per-trade return; its t-statistic is identical to SQN. Docs: below `0.05` is the usual bar; the test assumes independent identically distributed trades, which real strategies rarely are, so the figure is an optimistic lower bound; because backtesting and hyperopt evaluate many strategies, some score low by chance, so a small value is not proof of an edge.
 - `Profit factor`: sum of winning profits / sum of losses.

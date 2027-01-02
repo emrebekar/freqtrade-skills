@@ -103,6 +103,7 @@ Pricing keys (`entry_pricing.*`, `exit_pricing.*`): see pricing.md.
 | `api_server.listen_ip_address`, `api_server.listen_port` | - | Bind address; port 1024 to 65535. |
 | `api_server.verbosity` | `info` | `info` logs all RPC calls, `error` only errors. |
 | `api_server.username`, `api_server.password`, `api_server.ws_token` | - | Credentials. Secrets. |
+| `api_server.jwt_secret_key` | - | Required whenever the config has an `api_server` section, even with `enabled: false`: without it every command that validates the config, backtesting included, stops with `api_server.jwt_secret_key: Field required`. Use a long random value. Secret. |
 | `bot_name` | `freqtrade` | Name shown to API clients. |
 | `external_message_consumer` | - | Producer/Consumer mode dict (docs/producer-consumer.md). |
 | `fiat_display_currency` / `coingecko.api_key`, `coingecko.is_demo` | - | Only for fiat conversion; the key is optional. |

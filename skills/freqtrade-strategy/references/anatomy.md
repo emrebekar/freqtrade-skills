@@ -68,7 +68,7 @@ Source file: IndicatorsExample, a teaching strategy that is not profitable. It p
         return dataframe
 ```
 
-Indicator libraries installed with Freqtrade: ta-lib (`import talib.abstract as ta`), pandas-ta, technical (`from technical import qtpylib`).
+Indicator libraries installed with Freqtrade: ta-lib (`import talib.abstract as ta`), pandas-ta, technical (`from technical import qtpylib`). `qtpylib.hma`, `qtpylib.wma` and `qtpylib.cci` are deprecated: use the TA-Lib versions.
 
 ## Startup candles
 

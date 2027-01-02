@@ -13,7 +13,7 @@ Defaults are the docs' parameter table values; "schema" marks a value read from 
 | `enabled` | schema: false | turn FreqAI on |
 | `train_period_days` | required (schema default 0) | width of the sliding training window, days (integer) |
 | `backtest_period_days` | required (schema default 7) | days predicted before the window slides and the model retrains in backtesting; float |
-| `identifier` | required (schema default `example`) | unique run id; keeps saved models and predictions; change when features/model change |
+| `identifier` | required, even with `enabled: false` (`freqai.identifier: Field required`) | unique run id; keeps saved models and predictions; change when features/model change |
 | `live_retrain_hours` | 0 (as often as possible) | minimum hours between trainings in dry/live |
 | `expiration_hours` | 0 (never) | no predictions from a model older than this; `do_predict` = 2. Docs prose says `expired_hours` in places, the code reads `expiration_hours` (observed) |
 | `purge_old_models` | 2 | models kept on disk (dry/live); 0 keeps all; boolean accepted |
