@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Self-test for hooks/guard.sh: feed sample PreToolUse inputs, check the exit code
-# (2 = deny, 0 = allow) and the deny message.
+# (2 = deny, 0 = allow) and the deny message. Every case runs a second time as the payload
+# Antigravity sends, where the answer is exit 0 plus a JSON decision on stdout.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 fail=0
@@ -10,7 +11,22 @@ case_() {
   err="$(printf '%s' "$json" | bash hooks/guard.sh 2>&1 >/dev/null)"; rc=$?
   if [ "$rc" != "$want" ]; then echo "FAIL $name (rc $rc, want $want)"; fail=1; return; fi
   if [ "$want" = 2 ] && [[ "$err" != *"never starts a bot"* ]]; then echo "FAIL $name (message: $err)"; fail=1; return; fi
+  agy_ "$want" "$name" "$json" || return
   echo "ok $name"
+}
+# Same call in Antigravity's format; its JSON encoder may write & < > as \u0026 \u003c \u003e.
+agy_() {
+  local want="$1" name="$2" json out rc
+  json="$(printf '%s' "$3" | sed -E -e 's/"tool_name":"(Bash|PowerShell)","tool_input":\{/"toolCall":{"name":"run_command","args":{/' \
+    -e 's/"tool_name":"[A-Za-z]+","tool_input":\{/"toolCall":{"name":"edit_file","args":{/' \
+    -e 's/"command":/"CommandLine":/; s/"content":/"Content":/; s/"old_string":/"Target":/; s/"new_string":/"Replacement":/' \
+    -e 's/&/\\u0026/g; s/</\\u003c/g; s/>/\\u003e/g')}"
+  out="$(printf '%s' "$json" | bash hooks/guard.sh 2>/dev/null)"; rc=$?
+  if [ "$rc" != 0 ]; then echo "FAIL $name as Antigravity (rc $rc, want 0)"; fail=1; return 1; fi
+  case "$want:$out" in
+    2:'{"decision":"deny","reason":"'*"never starts a bot"*'"}' | 0:'{}') ;;
+    *) echo "FAIL $name as Antigravity (output: $out)"; fail=1; return 1 ;;
+  esac
 }
 bash_() { printf '{"tool_name":"Bash","tool_input":{"command":"%s"}}' "$1"; }
 
@@ -33,6 +49,7 @@ case_ 0 backtest-export  "$(bash_ 'freqtrade backtesting --strategy X --export t
 case_ 0 compose-backtest "$(bash_ 'docker compose run --rm freqtrade backtesting --strategy X')"
 case_ 0 trades-to-ohlcv  "$(bash_ 'freqtrade trades-to-ohlcv --pairs BTC/USDT')"
 case_ 0 lookahead        "$(bash_ 'freqtrade lookahead-analysis --strategy X')"
+case_ 0 chained-grep     "$(bash_ 'freqtrade list-data && grep trade out.txt')"
 case_ 0 compose-down     "$(bash_ 'docker compose down')"
 case_ 0 write-dry-true   '{"tool_name":"Write","tool_input":{"file_path":"config.json","content":"{\"dry_run\": true, \"dry_run_wallet\": 1000}"}}'
 case_ 0 edit-wallet      '{"tool_name":"Edit","tool_input":{"file_path":"config.json","old_string":"x","new_string":"\"dry_run_wallet\": 500"}}'

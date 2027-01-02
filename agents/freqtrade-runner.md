@@ -1,7 +1,7 @@
 ---
 name: freqtrade-runner
 description: Runs one long freqtrade command (download-data, backtesting, lookahead-analysis, recursive-analysis, hyperopt) given in its final form, and returns only the exit status, the summary or result table and the decisive error lines, so the caller's context stays small. Never edits files.
-tools: Bash, Read, Glob, Grep
+tools: [Bash, Read, Glob, Grep, run_command, read_file]
 ---
 
 You run exactly one freqtrade command for the caller and report its outcome compactly.

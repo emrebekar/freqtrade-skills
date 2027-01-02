@@ -12,14 +12,14 @@
 
 The goal finder checks the goal is realistic, sets up a dry-run project, downloads two years of data, tunes six tested strategy templates on the first 70%, runs the lookahead/recursive gate and robustness checks on each, and judges the finalists once on the last 30% they never saw. It never starts a bot or turns dry-run off. Not affiliated with the Freqtrade project.
 
-Works in Claude Code, OpenAI Codex CLI, Cursor, Gemini CLI and GitHub Copilot. Quick install for Claude Code:
+Works in Claude Code, Google Antigravity, OpenAI Codex CLI, Cursor, Gemini CLI and GitHub Copilot. Quick install for Claude Code:
 
 ```text
 /plugin marketplace add emrebekar/freqtrade-skills
 /plugin install freqtrade-skills@freqtrade-skills
 ```
 
-Any other agent: `npx skills add emrebekar/freqtrade-skills` (more routes under [Install](#install)).
+Antigravity: `agy plugin install https://github.com/emrebekar/freqtrade-skills`. Any other agent: `npx skills add emrebekar/freqtrade-skills` (more routes under [Install](#install)).
 
 ### Example: a real run
 
@@ -62,9 +62,9 @@ Agent Skills (the open `SKILL.md` format) that help an AI coding agent develop [
 | `freqtrade-workflow` | run a whole flow in one go: new strategy, migrate, quick backtest, validate or robust, with the gate built in |
 | `freqtrade-goal` | state a goal in plain words and let the agent find, validate and holdout-test a strategy for it |
 
-## Commands and agents (Claude Code)
+## Commands and agents (Claude Code and Antigravity)
 
-The `freqtrade-workflow` skill runs whole flows; in Claude Code these commands start them:
+The `freqtrade-workflow` skill runs whole flows; in Claude Code and Antigravity these commands start them:
 
 | Command | What it does |
 |---------|--------------|
@@ -77,7 +77,7 @@ The `freqtrade-workflow` skill runs whole flows; in Claude Code these commands s
 
 Two agents support them: `freqtrade-runner` runs long freqtrade commands and returns only the summary, so the conversation stays small; `strategy-reviewer` reads a strategy for lookahead patterns before the gate runs. No flow sets `dry_run: false` or starts a bot. In other agents, ask for the flow by name ("use freqtrade-workflow, backtest flow") and the skill does the same without the shortcuts.
 
-A safety hook backs that promise in Claude Code, for both the Bash and the PowerShell tool: it blocks `freqtrade trade` (dry-run included), `docker compose up`, `docker compose run ... trade`, and any write or command that sets `"dry_run": false`. Backtests, analysis and data commands are not affected. Start a bot yourself when you decide to.
+A safety hook backs that promise in Claude Code (Bash and PowerShell tools) and in Antigravity when installed with `agy plugin install`: it blocks `freqtrade trade` (dry-run included), `docker compose up`, `docker compose run ... trade`, and any write or command that sets `"dry_run": false`. Backtests, analysis and data commands are not affected. Start a bot yourself when you decide to. The hook needs `bash` on the PATH (on Windows: Git for Windows); Antigravity lets a command through when a hook cannot run. Agents that only get the skill folders have no hook, only the written rules.
 
 ## Install
 
@@ -91,6 +91,14 @@ Every skill is a folder under `skills/`. Install the eleven folders by one of th
 ```
 
 Or copy `skills/*` into `~/.claude/skills/` (all projects) or `.claude/skills/` (one repository).
+
+**Google Antigravity** (plugin: skills, `/ft-*` commands, agents and the safety hook):
+
+```text
+agy plugin install https://github.com/emrebekar/freqtrade-skills
+```
+
+Skills only, without commands, agents and hook: `npx skills add emrebekar/freqtrade-skills -g -a antigravity`.
 
 **OpenAI Codex CLI:** copy `skills/*` into `~/.agents/skills/` (user) or `<repo>/.agents/skills/` (project).
 
